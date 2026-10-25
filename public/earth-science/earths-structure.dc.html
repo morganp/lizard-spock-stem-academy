@@ -116,6 +116,18 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
+  renderVals() { return this._svgT(this._rvBase(), ["leaders.*.label"]); }
+  _svgT(v, keys) {
+    // SVG <text> holes: plain values get wrapped in an HTML <span> (invalid in SVG); arrays render as bare text nodes
+    const w = x => (x == null || Array.isArray(x)) ? x : [String(x)];
+    v = Object.assign({}, v);
+    for (const k of keys) {
+      const [list, , f] = k.split('.');
+      if (!f) v[list] = w(v[list]);
+      else if (Array.isArray(v[list])) v[list] = v[list].map(o => Object.assign({}, o, { [f]: w(o[f]) }));
+    }
+    return v;
+  }
   state = { sel: 0, seen: {} };
   componentDidMount() { if (window.Progress) window.Progress.markVisited("earths-structure"); }
 
@@ -145,7 +157,7 @@ class Component extends DCLogic {
     this.setState({ sel: i, seen });
   }
 
-  renderVals() {
+  _rvBase() {
     const L = this._layers();
     // concentric radii (scaled to real proportions), outer -> inner
     const radii = [150, 148, 82.5, 28.7]; // crust ring is essentially the outline

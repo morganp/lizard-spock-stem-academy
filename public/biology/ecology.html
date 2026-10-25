@@ -180,6 +180,18 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
+  renderVals() { return this._svgT(this._rvBase(), ["yMax"]); }
+  _svgT(v, keys) {
+    // SVG <text> holes: plain values get wrapped in an HTML <span> (invalid in SVG); arrays render as bare text nodes
+    const w = x => (x == null || Array.isArray(x)) ? x : [String(x)];
+    v = Object.assign({}, v);
+    for (const k of keys) {
+      const [list, , f] = k.split('.');
+      if (!f) v[list] = w(v[list]);
+      else if (Array.isArray(v[list])) v[list] = v[list].map(o => Object.assign({}, o, { [f]: w(o[f]) }));
+    }
+    return v;
+  }
   state = {
     R: 180, F: 45, eff: 0.0016, running: false,
     history: [],
@@ -233,7 +245,7 @@ class Component extends DCLogic {
     this.setState({ samples });
   }
 
-  renderVals() {
+  _rvBase() {
     const { R, F } = this.state;
     const perRabbit = 8, perFox = 3;
     const nR = Math.min(60, Math.round(R / perRabbit));

@@ -135,6 +135,18 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
+  renderVals() { return this._svgT(this._rvBase(), ["finalTemp","matName"]); }
+  _svgT(v, keys) {
+    // SVG <text> holes: plain values get wrapped in an HTML <span> (invalid in SVG); arrays render as bare text nodes
+    const w = x => (x == null || Array.isArray(x)) ? x : [String(x)];
+    v = Object.assign({}, v);
+    for (const k of keys) {
+      const [list, , f] = k.split('.');
+      if (!f) v[list] = w(v[list]);
+      else if (Array.isArray(v[list])) v[list] = v[list].map(o => Object.assign({}, o, { [f]: w(o[f]) }));
+    }
+    return v;
+  }
   state = { material: "water", mass: 2, energy: 200, heatT: 20, seenΔ: false, seenLatent: false };
   componentDidMount() { if (window.Progress) window.Progress.markVisited("thermal-energy"); }
 
@@ -153,7 +165,7 @@ class Component extends DCLogic {
     }
   }
 
-  renderVals() {
+  _rvBase() {
     const mats = this._materials();
     const mat = mats[this.state.material];
     const energyJ = this.state.energy * 1000; // kJ -> J

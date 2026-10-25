@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #e9e4dc; }
+  </style>
+</helmet>
+
+<section style="display: flex; flex-wrap: wrap; gap: 48px; padding: 48px; align-items: flex-start;">
+
+  <!-- ============ OPTION 1a : GRAPH-PAPER FIELD LAB ============ -->
+  <div id="1a" style="display: flex; flex-direction: column; gap: 12px;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <a href="#1a" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; background: #2b2620; color: #faf6ef; padding: 4px 10px; border-radius: 4px; text-decoration: none;">1a</a>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #6b6156;">Graph-paper field lab — light, warm, annotated</span>
+    </div>
+    <div style="width: 1180px; background: #faf6ef; background-image: repeating-linear-gradient(0deg, rgba(43,38,32,0.06) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(43,38,32,0.06) 0 1px, transparent 1px 24px); border: 1px solid #d8d0c4; box-shadow: 0 8px 32px rgba(43,38,32,0.12); color: #2b2620;">
+      <!-- nav -->
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; border-bottom: 1.5px solid #2b2620;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border: 2px solid #2b2620; display: grid; place-items: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 18px; background: #e8590c; color: #faf6ef;">Ls</div>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -0.02em;">Lizard-Spock STEM</div>
+        </div>
+        <div style="display: flex; gap: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500;">
+          <span>Topics</span><span>Periodic Table</span><span>About</span>
+        </div>
+      </div>
+      <!-- hero -->
+      <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; padding: 56px 40px 48px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: #e8590c;">// INTERACTIVE SCIENCE FOR AGES 10+</div>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 62px; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance;">Poke it. Spin it. Heat it up. That's how you learn science.</div>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; line-height: 1.5; color: #554c42; max-width: 480px;">Hands-on experiments you run in your browser. Start with the periodic table — every element, clickable.</div>
+          <div style="display: flex; gap: 14px; margin-top: 6px;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; background: #e8590c; color: #faf6ef; padding: 14px 24px; border: 2px solid #2b2620; box-shadow: 4px 4px 0 #2b2620; cursor: pointer;">Open the Periodic Table →</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; background: #faf6ef; color: #2b2620; padding: 14px 24px; border: 2px solid #2b2620; cursor: pointer;">Browse topics</div>
+          </div>
+        </div>
+        <!-- mini periodic table teaser -->
+        <div style="background: #fff; border: 2px solid #2b2620; padding: 24px; box-shadow: 6px 6px 0 rgba(43,38,32,0.15);">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; margin-bottom: 14px; color: #6b6156;">SPECIMEN: THE PERIODIC TABLE</div>
+          <div style="display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px;">
+            <sc-for list="{{ teaserCells }}" as="c" hint-placeholder-count="27">
+              <div style="aspect-ratio: 1; background: {{ c.bg }}; border: 1px solid #2b2620; display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: {{ c.fg }};">{{ c.sym }}</div>
+            </sc-for>
+          </div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; margin-top: 14px; color: #e8590c;">▸ 118 elements · tap any to inspect</div>
+        </div>
+      </div>
+      <!-- topic grid -->
+      <div style="padding: 8px 40px 48px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; border-top: 1.5px solid #2b2620; padding-top: 20px; margin-bottom: 20px;">// THE CURRICULUM MAP</div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+          <sc-for list="{{ topics }}" as="t" hint-placeholder-count="8">
+            <div style="background: #fff; border: 2px solid #2b2620; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-height: 140px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="width: 30px; height: 30px; background: {{ t.color }}; border: 1.5px solid #2b2620;"></div>
+                <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; padding: 3px 8px; border: 1px solid #2b2620; background: {{ t.badgeBg }}; color: {{ t.badgeFg }};">{{ t.badge }}</div>
+              </div>
+              <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.01em;">{{ t.name }}</div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 13.5px; line-height: 1.4; color: #6b6156;">{{ t.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="border-top: 1.5px solid #2b2620; padding: 16px 40px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6b6156; display: flex; justify-content: space-between;">
+        <span>Lizard-Spock STEM — learn by doing</span><span>EST. 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPTION 1b : DARK INSTRUMENT PANEL ============ -->
+  <div id="1b" style="display: flex; flex-direction: column; gap: 12px;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <a href="#1b" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; background: #2b2620; color: #faf6ef; padding: 4px 10px; border-radius: 4px; text-decoration: none;">1b</a>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #6b6156;">Instrument panel — dark, amber glow, mission-control</span>
+    </div>
+    <div style="width: 1180px; background: #16110d; color: #f2e9dc; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+      <!-- nav -->
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; border-bottom: 1px solid #3a2f24;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 38px; height: 38px; border: 1.5px solid #ffb020; border-radius: 6px; display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: #ffb020;">Ls</div>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px;">LIZARD-SPOCK <span style="color: #ffb020;">STEM</span></div>
+        </div>
+        <div style="display: flex; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px;">
+          <span style="padding: 8px 16px; border: 1px solid #3a2f24; border-radius: 20px;">TOPICS</span>
+          <span style="padding: 8px 16px; border: 1px solid #3a2f24; border-radius: 20px;">LAB</span>
+          <span style="padding: 8px 16px; border: 1px solid #ffb020; border-radius: 20px; color: #ffb020;">START</span>
+        </div>
+      </div>
+      <!-- hero -->
+      <div style="padding: 64px 40px 48px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; align-items: center; background: radial-gradient(ellipse 800px 400px at 20% 0%, rgba(255,176,32,0.08), transparent);">
+        <div style="display: flex; flex-direction: column; gap: 22px;">
+          <div style="display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #ffb020;">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: #ffb020; box-shadow: 0 0 12px #ffb020;"></div>
+            <span>SYSTEMS ONLINE · AGES 10 AND UP</span>
+          </div>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance;">Mission control for curious minds.</div>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; line-height: 1.55; color: #b8a894; max-width: 460px;">Real interactive instruments — not videos. Heat elements until they melt, orbit planets, bend circuits. First mission: the periodic table.</div>
+          <div style="display: flex; gap: 14px; margin-top: 4px;">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; background: #ffb020; color: #16110d; padding: 15px 26px; border-radius: 8px; box-shadow: 0 0 24px rgba(255,176,32,0.35); cursor: pointer;">LAUNCH PERIODIC TABLE</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; border: 1px solid #574733; color: #f2e9dc; padding: 15px 26px; border-radius: 8px; cursor: pointer;">VIEW MISSIONS</div>
+          </div>
+        </div>
+        <!-- readout panel -->
+        <div style="background: #1f1812; border: 1px solid #3a2f24; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8a7a64;">
+            <span>ELEMENT SCANNER</span><span style="color: #ff6b35;">● LIVE</span>
+          </div>
+          <div style="display: flex; gap: 16px; align-items: center;">
+            <div style="width: 88px; height: 88px; border: 2px solid #ffb020; border-radius: 10px; display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #ffb020; background: rgba(255,176,32,0.06);">Fe</div>
+            <div style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 13px;">
+              <div style="color: #f2e9dc;">IRON · №26</div>
+              <div style="color: #8a7a64;">MELTS AT 1538°C</div>
+              <div style="color: #8a7a64;">CORE OF YOUR BLOOD + THIS PLANET</div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8a7a64;"><span>TEMP SLIDER</span><span style="color: #ff6b35;">1538°C — LIQUID</span></div>
+            <div style="height: 8px; border-radius: 4px; background: #2c231b; position: relative;">
+              <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 62%; border-radius: 4px; background: linear-gradient(90deg, #ffb020, #ff6b35);"></div>
+              <div style="position: absolute; left: 62%; top: -4px; width: 16px; height: 16px; border-radius: 50%; background: #f2e9dc; border: 2px solid #ff6b35;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- topic grid -->
+      <div style="padding: 12px 40px 48px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8a7a64; margin-bottom: 18px; display: flex; align-items: center; gap: 12px;">
+          <span>MISSION DECK — 8 SUBJECT AREAS</span>
+          <div style="flex: 1; height: 1px; background: #3a2f24;"></div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;">
+          <sc-for list="{{ topics }}" as="t" hint-placeholder-count="8">
+            <div style="background: #1f1812; border: 1px solid #3a2f24; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 9px; min-height: 132px;" style-hover="border-color: #ffb020;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: {{ t.color }};"></div>
+                <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: {{ t.darkBadgeFg }};">{{ t.badgeDark }}</div>
+              </div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px;">{{ t.name }}</div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; line-height: 1.45; color: #8a7a64;">{{ t.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="border-top: 1px solid #3a2f24; padding: 16px 40px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8a7a64; display: flex; justify-content: space-between;">
+        <span>LIZARD-SPOCK STEM // LEARN BY DOING</span><span>T-MINUS: NOW</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPTION 1c : LAB POSTER EDITORIAL ============ -->
+  <div id="1c" style="display: flex; flex-direction: column; gap: 12px;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <a href="#1c" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; background: #2b2620; color: #faf6ef; padding: 4px 10px; border-radius: 4px; text-decoration: none;">1c</a>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #6b6156;">Lab poster — bold editorial, element-tile branding</span>
+    </div>
+    <div style="width: 1180px; background: #fdf8f0; color: #1d1a16; box-shadow: 0 8px 32px rgba(43,38,32,0.12);">
+      <!-- nav -->
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 44px;">
+        <div style="display: flex; align-items: center; gap: 2px;">
+          <div style="width: 44px; height: 44px; background: #ff4d2e; color: #fdf8f0; display: grid; place-items: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 20px;">Li</div>
+          <div style="width: 44px; height: 44px; background: #1d1a16; color: #fdf8f0; display: grid; place-items: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 20px;">Sp</div>
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 18px; margin-left: 12px; letter-spacing: -0.02em;">Lizard-Spock STEM</div>
+        </div>
+        <div style="display: flex; gap: 26px; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500;">
+          <span>Topics</span><span>Periodic Table</span><span style="border-bottom: 2px solid #ff4d2e;">Start learning</span>
+        </div>
+      </div>
+      <!-- hero -->
+      <div style="padding: 44px 44px 0;">
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 92px; line-height: 0.95; letter-spacing: -0.045em; text-transform: uppercase;">Science you<br>can <span style="color: #ff4d2e;">touch.</span></div>
+        <div style="display: flex; gap: 32px; align-items: flex-end; margin-top: 28px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; line-height: 1.5; max-width: 440px; color: #55504a;">Interactive labs for ages 10+. No lectures — just experiments that run right in your browser.</div>
+          <div style="flex: 1;"></div>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; background: #1d1a16; color: #fdf8f0; padding: 16px 28px; border-radius: 999px; cursor: pointer;">Explore the Periodic Table →</div>
+        </div>
+        <!-- element strip -->
+        <div style="display: flex; gap: 8px; margin-top: 40px;">
+          <sc-for list="{{ stripCells }}" as="c" hint-placeholder-count="12">
+            <div style="flex: 1; aspect-ratio: 1; background: {{ c.bg }}; color: {{ c.fg }}; display: flex; flex-direction: column; justify-content: space-between; padding: 10px;">
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px;">{{ c.num }}</div>
+              <div style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 26px;">{{ c.sym }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8a8378; margin-top: 10px;">↑ FEATURED MODULE — THE INTERACTIVE PERIODIC TABLE. 118 ELEMENTS, ONE GIANT PLAYGROUND.</div>
+      </div>
+      <!-- topic list -->
+      <div style="padding: 48px 44px 56px;">
+        <div style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 30px; letter-spacing: -0.02em; margin-bottom: 22px;">Eight worlds to explore</div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 2px solid #1d1a16;">
+          <sc-for list="{{ topics }}" as="t" hint-placeholder-count="8">
+            <div style="display: flex; align-items: center; gap: 16px; padding: 18px 8px; border-bottom: 1px solid #d9d2c6;">
+              <div style="width: 46px; height: 46px; background: {{ t.color }}; color: #fdf8f0; display: grid; place-items: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 18px; flex-shrink: 0;">{{ t.abbr }}</div>
+              <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 18px;">{{ t.name }}</span>
+                  <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; color: {{ t.posterBadgeFg }};">{{ t.badge }}</span>
+                </div>
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 13.5px; color: #55504a;">{{ t.desc }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="background: #1d1a16; color: #fdf8f0; padding: 18px 44px; display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 12px;">
+        <span>LIZARD-SPOCK STEM</span><span>ROCK · PAPER · SCISSORS · LIZARD · SPOCK</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const topics = [
+      { name: "Chemistry", desc: "The interactive periodic table — heat, click, and quiz all 118 elements.", badge: "LIVE NOW", badgeDark: "● LIVE", color: "#e8590c", abbr: "Ch" },
+      { name: "Physics", desc: "Forces, motion, and energy — sandbox simulations you can push around.", badge: "COMING SOON", badgeDark: "SOON", color: "#d9480f", abbr: "Ph" },
+      { name: "Biology", desc: "Zoom from cells to ecosystems. Build a food web, breed virtual pea plants.", badge: "COMING SOON", badgeDark: "SOON", color: "#c2410c", abbr: "Bi" },
+      { name: "Math", desc: "Graphing playgrounds, geometry puzzles, and probability machines.", badge: "COMING SOON", badgeDark: "SOON", color: "#b45309", abbr: "Ma" },
+      { name: "Astronomy", desc: "Fly the solar system to scale. Discover why space is mostly... space.", badge: "COMING SOON", badgeDark: "SOON", color: "#a16207", abbr: "As" },
+      { name: "Earth Science", desc: "Drive plate tectonics, brew weather systems, and read the rock record.", badge: "COMING SOON", badgeDark: "SOON", color: "#e8590c", abbr: "Ea" },
+      { name: "Engineering", desc: "Build bridges that hold (or don't). Wire circuits. Test, fail, improve.", badge: "COMING SOON", badgeDark: "SOON", color: "#d9480f", abbr: "En" },
+      { name: "Coding", desc: "Logic puzzles and your first real programs — no setup required.", badge: "COMING SOON", badgeDark: "SOON", color: "#c2410c", abbr: "Co" },
+    ].map(t => ({
+      ...t,
+      badgeBg: t.badge === "LIVE NOW" ? "#e8590c" : "#faf6ef",
+      badgeFg: t.badge === "LIVE NOW" ? "#faf6ef" : "#6b6156",
+      darkBadgeFg: t.badge === "LIVE NOW" ? "#ff6b35" : "#8a7a64",
+      posterBadgeFg: t.badge === "LIVE NOW" ? "#ff4d2e" : "#8a8378",
+    }));
+
+    const pal = { alkali: "#e8590c", alkaline: "#f08c00", transition: "#fcc419", nonmetal: "#2b2620", noble: "#fff", metalloid: "#e9e4dc" };
+    const teaser = [
+      ["H","nonmetal"],["Li","alkali"],["Be","alkaline"],["B","metalloid"],["C","nonmetal"],["N","nonmetal"],["O","nonmetal"],["F","nonmetal"],["Ne","noble"],
+      ["Na","alkali"],["Mg","alkaline"],["Al","transition"],["Si","metalloid"],["P","nonmetal"],["S","nonmetal"],["Cl","nonmetal"],["Ar","noble"],["K","alkali"],
+      ["Ca","alkaline"],["Fe","transition"],["Cu","transition"],["Zn","transition"],["Ag","transition"],["Au","transition"],["Hg","transition"],["Pb","transition"],["U","alkali"],
+    ];
+    const teaserCells = teaser.map(([sym, cat]) => ({
+      sym, bg: pal[cat],
+      fg: (cat === "nonmetal" || cat === "alkali") ? "#faf6ef" : "#2b2620",
+    }));
+
+    const strip = [
+      [1,"H","#1d1a16"],[2,"He","#ff4d2e"],[3,"Li","#ffb020"],[6,"C","#1d1a16"],[8,"O","#ff4d2e"],[11,"Na","#ffb020"],
+      [26,"Fe","#1d1a16"],[29,"Cu","#ff4d2e"],[47,"Ag","#ffb020"],[79,"Au","#1d1a16"],[80,"Hg","#ff4d2e"],[92,"U","#ffb020"],
+    ];
+    const stripCells = strip.map(([num, sym, bg]) => ({
+      num, sym, bg, fg: bg === "#ffb020" ? "#1d1a16" : "#fdf8f0",
+    }));
+
+    return { topics, teaserCells, stripCells };
+  }
+}
+</script>
+</body>
+</html>
