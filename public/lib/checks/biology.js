@@ -61,6 +61,18 @@ window.LSA_CHECKS = Object.assign(window.LSA_CHECKS || {}, {
     ["What happens to an enzyme if it gets too hot?", ["It denatures: the active site changes shape", "It works faster for ever", "It dies", "It turns into a different enzyme that still works"], "The substrate no longer fits the active site. Enzymes are not alive, so ‘dies’ is the wrong word."],
     ["Which enzyme digests proteins?", ["Protease", "Amylase", "Lipase", "Bile"], "Proteases break proteins into amino acids. Bile is not an enzyme; it emulsifies fats."],
   ],
+  "microscopy": [
+    ["Magnification is calculated as…", ["Image size ÷ actual size", "Actual size ÷ image size", "Image size × actual size", "Eyepiece ÷ objective"], "Rearranged: actual size = image size ÷ magnification."],
+    ["Why can an electron microscope show ribosomes when a light microscope cannot?", ["It has a much higher resolution", "It uses brighter light", "It shows living cells", "It works in colour"], "Resolution is the ability to tell two close points apart. Electrons have a far shorter wavelength than light."],
+    ["How many micrometres (µm) are in 1 millimetre?", ["1000", "10", "100", "1 000 000"], "1 mm = 1000 µm, and 1 µm = 1000 nm."],
+    ["An image is 20 mm wide and the real cell is 0.02 mm wide. What is the magnification?", ["×1000", "×100", "×400", "×0.001"], "20 ÷ 0.02 = 1000."],
+  ],
+  "hormones-reproduction": [
+    ["Which hormone causes an egg to mature in the ovary?", ["FSH", "LH", "Progesterone", "Testosterone"], "Follicle stimulating hormone, from the pituitary gland."],
+    ["Ovulation is triggered by a surge of…", ["LH", "FSH", "Progesterone", "Insulin"], "Luteinising hormone peaks around day 14 and causes the egg to be released."],
+    ["Which hormone maintains the lining of the uterus in the second half of the cycle?", ["Progesterone", "FSH", "LH", "Adrenaline"], "It is released by the empty follicle in the ovary. When it falls, the lining breaks down."],
+    ["How does the combined contraceptive pill prevent pregnancy?", ["Its hormones inhibit FSH, so no eggs mature", "It kills sperm", "It forms a barrier", "It stops the lining forming"], "Oestrogen and progesterone both inhibit FSH production by the pituitary gland."],
+  ],
   "cell-transport": [
     ["Diffusion is the net movement of particles from…", ["High concentration to low concentration", "Low concentration to high concentration", "Hot places to cold places only", "Inside cells to outside cells only"], "Particles spread out down a concentration gradient. No energy from the cell is needed."],
     ["Osmosis is the movement of…", ["Water across a partially permeable membrane", "Sugar across a cell wall", "Salt into root hairs", "Oxygen into the blood"], "Water moves from a dilute solution to a more concentrated one."],

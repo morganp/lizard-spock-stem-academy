@@ -41,7 +41,7 @@
       const dpr = window.devicePixelRatio || 1;
       this._canvas = document.createElement("canvas");
       this._canvas.width = w * dpr; this._canvas.height = h * dpr;
-      this._canvas.style.width = w + "px"; this._canvas.style.height = h + "px";
+      this._canvas.style.width = w + "px"; this._canvas.style.height = h + "px"; this._canvas.style.maxWidth = "100%"; this._canvas.style.height = "auto"; this._canvas.style.aspectRatio = w + " / " + h; // scales down on narrow screens
       this._canvas.style.display = "block";
       this.appendChild(this._canvas);
       this._ctx = this._canvas.getContext("2d");
@@ -56,7 +56,8 @@
     }
     _eventPos(e) {
       const rect = this._canvas.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      const k = rect.width ? (this._canvas.width / (window.devicePixelRatio || 1)) / rect.width : 1; // canvas may be scaled down by CSS
+      return { x: (e.clientX - rect.left) * k, y: (e.clientY - rect.top) * k };
     }
     _handleClick(e) {
       const { x, y } = this._eventPos(e);

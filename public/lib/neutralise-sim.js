@@ -29,7 +29,7 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       this.canvas = document.createElement("canvas");
       this.canvas.width = w * dpr; this.canvas.height = hgt * dpr;
-      this.canvas.style.width = w + "px"; this.canvas.style.height = hgt + "px";
+      this.canvas.style.width = w + "px"; this.canvas.style.height = hgt + "px"; this.canvas.style.maxWidth = "100%"; this.canvas.style.height = "auto"; this.canvas.style.aspectRatio = w + " / " + hgt; // scales down on narrow screens
       this.canvas.style.display = "block";
       this.ctx = this.canvas.getContext("2d"); this.ctx.scale(dpr, dpr);
       this.appendChild(this.canvas);

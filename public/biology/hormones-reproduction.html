@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hormones & human reproduction</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #faf6ef; background-image: repeating-linear-gradient(0deg, rgba(43,38,32,0.05) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(43,38,32,0.05) 0 1px, transparent 1px 24px); }
+  </style>
+  <script src="../lib/progress-store.js"></script>
+</helmet>
+
+<div style="min-height: 100vh; color: #2b2620; display: flex; flex-direction: column;" data-screen-label="Hormones and reproduction">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 32px; border-bottom: 1.5px solid #2b2620; background: rgba(250,246,239,0.9);">
+    <a href="../index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #2b2620;">
+      <div style="width: 36px; height: 36px; border: 2px solid #2b2620; display: grid; place-items: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 16px; background: #e8590c; color: #faf6ef;">Ls</div>
+      <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.02em;">Lizard-Spock STEM Academy</div>
+    </a>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6b6156;"><a href="../index.html" style="color: #6b6156; text-decoration: none;" style-hover="color: #2b2620;">HOME</a> / <a href="biology.html" style="color: #6b6156; text-decoration: none;" style-hover="color: #2b2620;">BIOLOGY</a> / LEVEL L3</span>
+      <a href="biology.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #2b2620; border: 1.5px solid #2b2620; padding: 7px 14px; text-decoration: none; background: #faf6ef;">← BIOLOGY MAP</a>
+    </div>
+  </div>
+
+  <div style="max-width: 900px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 48px 32px 72px; display: flex; flex-direction: column; gap: 40px;">
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: #e8590c;">// BIOLOGY — LEVEL L3 (GCSE)</div>
+      <h1 style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 48px; line-height: 1.02; letter-spacing: -0.03em; margin: 0; text-wrap: balance;">Hormones and the menstrual cycle</h1>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; line-height: 1.55; color: #554c42;">Four hormones, two glands, and a chain of on and off switches that repeats about every 28 days.</div>
+    </div>
+
+    <div style="border: 2px solid #2b2620; background: #fff; box-shadow: 6px 6px 0 rgba(43,38,32,0.15); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c;">// GRAPH 01 — FOUR HORMONES, ONE 28-DAY CYCLE</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6156;">{{ status }}</div>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600;"><span>DAY OF THE CYCLE: {{ day }}</span><input type="range" min="1" max="28" step="1" value="{{ day }}" onChange="{{ setDay }}" style="width: 100%; min-height: 44px;"></label>
+      <svg viewBox="0 0 560 250" role="img" aria-label="{{ aria }}" style="width: 100%; height: auto; border: 1.5px solid #d8d0c4; background: #fbfaf6;">
+        <line x1="60" y1="210" x2="60" y2="216" stroke="#2b2620" stroke-width="2"></line><text x="60" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#554c42">1</text><line x1="164" y1="210" x2="164" y2="216" stroke="#2b2620" stroke-width="2"></line><text x="164" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#554c42">7</text><line x1="286" y1="210" x2="286" y2="216" stroke="#2b2620" stroke-width="2"></line><text x="286" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#554c42">14</text><line x1="408" y1="210" x2="408" y2="216" stroke="#2b2620" stroke-width="2"></line><text x="408" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#554c42">21</text><line x1="530" y1="210" x2="530" y2="216" stroke="#2b2620" stroke-width="2"></line><text x="530" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#554c42">28</text>
+        <line x1="60" y1="20" x2="60" y2="210" stroke="#2b2620" stroke-width="2"></line>
+        <line x1="60" y1="210" x2="530" y2="210" stroke="#2b2620" stroke-width="2"></line>
+        <text x="295" y="246" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#2b2620">DAY OF CYCLE</text>
+        <text x="20" y="115" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#2b2620" transform="rotate(-90 20 115)">HORMONE LEVEL (RELATIVE)</text>
+        <text x="52" y="214" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#554c42">LOW</text>
+        <text x="52" y="34" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#554c42">HIGH</text>
+        <polyline points="{{ fshPts }}" fill="none" stroke="#2a6fb0" stroke-width="3"></polyline>
+        <polyline points="{{ oesPts }}" fill="none" stroke="#e8590c" stroke-width="3" stroke-dasharray="10 4"></polyline>
+        <polyline points="{{ lhPts }}" fill="none" stroke="#2f7d3a" stroke-width="3" stroke-dasharray="3 4"></polyline>
+        <polyline points="{{ proPts }}" fill="none" stroke="#7a4fb5" stroke-width="3" stroke-dasharray="12 4 3 4"></polyline>
+        <line x1="{{ markX }}" y1="20" x2="{{ markX }}" y2="210" stroke="#2b2620" stroke-width="2.5"></line>
+      </svg>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #554c42;">
+        <span><span style="display: inline-block; width: 22px; border-top: 4px solid #2a6fb0; vertical-align: middle;"></span> FSH</span><span><span style="display: inline-block; width: 22px; border-top: 4px dashed #e8590c; vertical-align: middle;"></span> OESTROGEN</span><span><span style="display: inline-block; width: 22px; border-top: 4px dotted #2f7d3a; vertical-align: middle;"></span> LH</span><span><span style="display: inline-block; width: 22px; border-top: 4px double #7a4fb5; vertical-align: middle;"></span> PROGESTERONE</span><span><span style="display: inline-block; width: 0; height: 14px; border-left: 3px solid #2b2620; vertical-align: -2px; margin-right: 4px;"></span> THE DAY YOU HAVE SELECTED</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;" aria-hidden="true">
+        <sc-for list="{{ rows }}" as="hr" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 210px 1fr; gap: 8px; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;"><span>{{ hr.name }} · {{ hr.from }}</span><div style="height: 16px; border: 1.5px solid #2b2620; background: #fff;"><div style="height: 100%; width: {{ hr.pct }}%; background: {{ hr.col }}; transition: width 0.3s ease;"></div></div></div>
+        </sc-for>
+        <div style="display: grid; grid-template-columns: 210px 1fr; gap: 8px; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;"><span>THICKNESS OF THE UTERUS LINING</span><div style="height: 16px; border: 1.5px solid #2b2620; background: #fff;"><div style="height: 100%; width: {{ liningPct }}%; background: #c98a8a; transition: width 0.3s ease;"></div></div></div>
+      </div>
+      <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 18px;">{{ title }}</div>
+      <div role="status" style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; border-left: 4px solid #e8590c; padding: 8px 14px; background: #faf6ef;">{{ text }}</div>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #554c42;">SIMPLIFIED CURVES FOR A TEXTBOOK 28-DAY CYCLE. REAL CYCLES VARY FROM ABOUT 21 TO 35 DAYS AND FROM PERSON TO PERSON.</div>
+    </div>
+
+    <div style="border: 2px solid #2b2620; background: #fff; box-shadow: 6px 6px 0 rgba(43,38,32,0.15); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c;">// TABLE 01 — THE FOUR HORMONES OF THE MENSTRUAL CYCLE</div>
+      <div style="overflow-x: auto;">
+        <table style="border-collapse: collapse; width: 100%; min-width: 560px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; line-height: 1.45;">
+          <thead><tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">HORMONE</th><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">MADE IN</th><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">WHAT IT DOES</th></tr></thead>
+          <tbody>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;"><span style="display: inline-block; width: 14px; height: 14px; border: 1.5px solid #2b2620; background: #2a6fb0; vertical-align: -2px; margin-right: 6px;"></span>FSH (follicle stimulating hormone)</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Pituitary gland</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Makes an egg mature in the ovary; stimulates the ovaries to release oestrogen</td></tr>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;"><span style="display: inline-block; width: 14px; height: 14px; border: 1.5px solid #2b2620; background: #e8590c; vertical-align: -2px; margin-right: 6px;"></span>OESTROGEN</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Ovaries</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Rebuilds the uterus lining; inhibits FSH; stimulates the release of LH</td></tr>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;"><span style="display: inline-block; width: 14px; height: 14px; border: 1.5px solid #2b2620; background: #2f7d3a; vertical-align: -2px; margin-right: 6px;"></span>LH (luteinising hormone)</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Pituitary gland</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Triggers ovulation: the release of the mature egg</td></tr>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;"><span style="display: inline-block; width: 14px; height: 14px; border: 1.5px solid #2b2620; background: #7a4fb5; vertical-align: -2px; margin-right: 6px;"></span>PROGESTERONE</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Ovaries (the empty follicle)</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Maintains the uterus lining; inhibits FSH and LH</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="border: 2px solid #2b2620; background: #fff; box-shadow: 6px 6px 0 rgba(43,38,32,0.15); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c;">// FIG. 01 — HOW DOES EACH CONTRACEPTIVE WORK?</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6156;">{{ dkCq.status }}</div>
+      </div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; color: #554c42;">Every method works at one of four points. Match the method to the mechanism.</div>
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.3;">{{ dkCq.prompt }}</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #554c42;">{{ dkCq.sub }}</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <sc-for list="{{ dkCq.opts }}" as="dk" hint-placeholder-count="2">
+          <button type="button" onClick="{{ dk.onClick }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; min-height: 44px; padding: 9px 16px; border: 1.5px solid #2b2620; cursor: pointer; background: {{ dk.bg }}; color: #2b2620; border-color: {{ dk.bd }};">{{ dk.label }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ dkCq.answered }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; border-left: 4px solid {{ dkCq.fbCol }}; padding: 8px 14px; background: #faf6ef;">{{ dkCq.fb }}</div>
+        <div><button type="button" onClick="{{ dkCq.next }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; min-height: 44px; padding: 9px 16px; border: 1.5px solid #2b2620; cursor: pointer; background: #e8590c; color: #faf6ef;">NEXT ▶</button></div>
+      </sc-if>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c; border-top: 1.5px solid #2b2620; padding-top: 18px;">// L3 — HORMONES AT PUBERTY</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; line-height: 1.65;">Hormones are chemical messengers carried in the blood from glands to target organs. At puberty the sex hormones switch on the secondary sexual characteristics: <strong>oestrogen</strong>, from the ovaries, and <strong>testosterone</strong>, from the testes, which also stimulates sperm production. From then on the menstrual cycle repeats roughly every 28 days, controlled by the four hormones above, each one switching the next on or off.</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c; border-top: 1.5px solid #2b2620; padding-top: 18px;">// L3 — USING HORMONES TO TREAT INFERTILITY</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; line-height: 1.65;">If too little FSH is made, eggs do not mature. A “fertility drug” containing <strong>FSH and LH</strong> can stimulate them. In <strong>IVF</strong> (in vitro fertilisation) the mother is given FSH and LH so that several eggs mature; the eggs are collected and fertilised with sperm in a laboratory; the embryos develop for a few days and one or two are placed in the uterus. IVF gives many people a child they could not otherwise have, but it is physically and emotionally demanding, success rates are not high, and it can lead to multiple births, which are riskier for mother and babies. <span style="color: #554c42;">Exam boards: the menstrual cycle hormones, contraception and fertility treatment are in AQA, Edexcel and OCR GCSE biology; the detailed interactions between the four hormones are Higher tier. SQA covers reproduction at National 5 and the hormonal control of the cycle at Higher Human Biology.</span></div>
+    </div>
+
+    <x-import component-from-global-scope="quick-check" from="../lib/quick-check.js" topic="hormones-reproduction" bank="../lib/checks/biology.js" hint-size="100%,420px"></x-import>
+    <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1.5px solid #2b2620; padding-top: 18px; margin-top: 8px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c;">// REFERENCES &amp; FURTHER READING</div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <a href="https://en.wikipedia.org/wiki/Menstrual_cycle" target="_blank" rel="noopener" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #2a6fb0; text-decoration: none;" style-hover="text-decoration: underline;">Wikipedia — Menstrual cycle ↗</a>
+        <a href="https://en.wikipedia.org/wiki/Birth_control" target="_blank" rel="noopener" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #2a6fb0; text-decoration: none;" style-hover="text-decoration: underline;">Wikipedia — Birth control ↗</a>
+        <a href="https://en.wikipedia.org/wiki/In_vitro_fertilisation" target="_blank" rel="noopener" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #2a6fb0; text-decoration: none;" style-hover="text-decoration: underline;">Wikipedia — In vitro fertilisation ↗</a>
+        <a href="https://www.bbc.co.uk/bitesize/subjects/zs6hvcw" target="_blank" rel="noopener" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #2a6fb0; text-decoration: none;" style-hover="text-decoration: underline;">BBC Bitesize — Science (biology) ↗</a>
+      </div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: #6b6156;">Cross-check against your own exam board's specification (AQA, Edexcel, OCR, SQA).</div>
+    </div>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; border-top: 1.5px solid #2b2620; padding-top: 24px;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6156; width: 100%;">NEXT AT THIS LEVEL</span>
+      <a href="genetics.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; background: #e8590c; color: #faf6ef; padding: 13px 22px; border: 2px solid #2b2620; box-shadow: 4px 4px 0 #2b2620; text-decoration: none;">Inheritance & Genetics →</a>
+      <a href="control-communication.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; background: #faf6ef; color: #2b2620; padding: 13px 22px; border: 2px solid #2b2620; text-decoration: none;">Level up: Control & Communication (L4)</a>
+      <a href="biology.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; background: #faf6ef; color: #2b2620; padding: 13px 22px; border: 2px solid #2b2620; text-decoration: none;">Biology map</a>
+    </div>
+  </div>
+
+  <div style="border-top: 1.5px solid #2b2620; padding: 14px 32px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6b6156; display: flex; justify-content: space-between; margin-top: auto;">
+    <span>Lizard-Spock STEM Academy — learn by doing</span><span>BIOLOGY / HORMONES AND REPRODUCTION</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  CQ = [{"q": "The combined pill (oestrogen and progesterone)", "sub": "HOW DOES IT PREVENT PREGNANCY?", "opts": ["HORMONAL: STOPS EGGS MATURING OR BEING RELEASED", "BARRIER: STOPS SPERM REACHING THE EGG", "STOPS A FERTILISED EGG IMPLANTING", "SURGICAL: TUBES CUT OR TIED"], "a": "HORMONAL: STOPS EGGS MATURING OR BEING RELEASED", "why": "The hormones inhibit FSH, so no eggs mature. Very effective if taken every day, but it can have side effects and gives no protection against infections."}, {"q": "A condom", "sub": "HOW DOES IT PREVENT PREGNANCY?", "opts": ["HORMONAL: STOPS EGGS MATURING OR BEING RELEASED", "BARRIER: STOPS SPERM REACHING THE EGG", "STOPS A FERTILISED EGG IMPLANTING", "SURGICAL: TUBES CUT OR TIED"], "a": "BARRIER: STOPS SPERM REACHING THE EGG", "why": "A physical barrier. It is the only common method that also protects against sexually transmitted infections."}, {"q": "A contraceptive implant under the skin of the arm", "sub": "HOW DOES IT PREVENT PREGNANCY?", "opts": ["HORMONAL: STOPS EGGS MATURING OR BEING RELEASED", "BARRIER: STOPS SPERM REACHING THE EGG", "STOPS A FERTILISED EGG IMPLANTING", "SURGICAL: TUBES CUT OR TIED"], "a": "HORMONAL: STOPS EGGS MATURING OR BEING RELEASED", "why": "It releases progesterone slowly for about three years, stopping eggs maturing and being released."}, {"q": "A copper intrauterine device (IUD)", "sub": "HOW DOES IT PREVENT PREGNANCY?", "opts": ["HORMONAL: STOPS EGGS MATURING OR BEING RELEASED", "BARRIER: STOPS SPERM REACHING THE EGG", "STOPS A FERTILISED EGG IMPLANTING", "SURGICAL: TUBES CUT OR TIED"], "a": "STOPS A FERTILISED EGG IMPLANTING", "why": "It prevents an embryo implanting in the uterus lining, and copper is also toxic to sperm. It works for years."}, {"q": "A diaphragm used with spermicide", "sub": "HOW DOES IT PREVENT PREGNANCY?", "opts": ["HORMONAL: STOPS EGGS MATURING OR BEING RELEASED", "BARRIER: STOPS SPERM REACHING THE EGG", "STOPS A FERTILISED EGG IMPLANTING", "SURGICAL: TUBES CUT OR TIED"], "a": "BARRIER: STOPS SPERM REACHING THE EGG", "why": "It covers the cervix so sperm cannot get through; the spermicide kills or disables sperm."}, {"q": "A vasectomy", "sub": "HOW DOES IT PREVENT PREGNANCY?", "opts": ["HORMONAL: STOPS EGGS MATURING OR BEING RELEASED", "BARRIER: STOPS SPERM REACHING THE EGG", "STOPS A FERTILISED EGG IMPLANTING", "SURGICAL: TUBES CUT OR TIED"], "a": "SURGICAL: TUBES CUT OR TIED", "why": "The sperm ducts are cut and tied, so no sperm are released. Sterilisation is permanent."}, {"q": "A contraceptive injection every three months", "sub": "HOW DOES IT PREVENT PREGNANCY?", "opts": ["HORMONAL: STOPS EGGS MATURING OR BEING RELEASED", "BARRIER: STOPS SPERM REACHING THE EGG", "STOPS A FERTILISED EGG IMPLANTING", "SURGICAL: TUBES CUT OR TIED"], "a": "HORMONAL: STOPS EGGS MATURING OR BEING RELEASED", "why": "It contains progesterone, which stops eggs maturing and being released for two to three months."}];
+  state = { dkCq: this._deckNew(7), day: 1, seen: {} };
+
+  componentDidMount() {
+    if (window.Progress) window.Progress.markVisited("hormones-reproduction");
+  }
+
+  _deckNew(n) { const o = []; for (let i = 0; i < n; i++) o.push(i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; } return { order: o, i: 0, pick: null, right: 0 }; }
+  // generic predict-then-reveal deck: ITEMS = [{ q, sub, opts, a, why, before, after, steps }]
+  _deck(key, ITEMS, need, topic) {
+    const d = this.state[key];
+    const it = ITEMS[d.order[d.i % ITEMS.length]];
+    const answered = d.pick != null;
+    const set = (patch) => this.setState(s => ({ [key]: { ...s[key], ...patch } }));
+    return {
+      prompt: it.q, sub: it.sub || "",
+      swatch: answered ? (it.after || it.before || "#faf6ef") : (it.before || "#faf6ef"),
+      opts: it.opts.map(o => ({
+        label: (answered && o === it.a ? "✓ " : answered && o === d.pick ? "✗ " : "") + o,
+        bg: answered && o === it.a ? "#e4f1e6" : answered && o === d.pick ? "#fbe7dc" : "#faf6ef",
+        bd: answered && o === it.a ? "#2f7d3a" : answered && o === d.pick ? "#a8380a" : "#2b2620",
+        onClick: () => {
+          if (this.state[key].pick != null) return;
+          const right = d.right + (o === it.a ? 1 : 0);
+          if (need && right >= need && window.Progress) window.Progress.markCompleted(topic, { score: right });
+          set({ pick: o, right });
+        },
+      })),
+      answered,
+      fb: (d.pick === it.a ? "✓ Correct. " : "✗ Not quite. ") + it.why,
+      fbCol: d.pick === it.a ? "#2f7d3a" : "#a8380a",
+      steps: answered && it.steps ? it.steps.map((t, k) => ({ n: k + 1, text: t })) : [],
+      next: () => set({ i: d.i + 1, pick: null }),
+      status: d.right + " CORRECT" + (need ? " · " + need + " COMPLETES THE TOPIC" : ""),
+    };
+  }
+
+  _levels(d) {
+    const g = (c, w) => Math.exp(-Math.pow((d - c) / w, 2));
+    return {
+      fsh: 0.22 + 0.22 * g(4, 3.5) + 0.3 * g(13.5, 1),
+      lh: 0.12 + 0.82 * g(13.6, 0.9),
+      oes: 0.1 + 0.75 * g(12.5, 2.4) + 0.35 * g(21, 4),
+      pro: 0.05 + 0.85 * g(21, 4),
+    };
+  }
+  _lining(d) { return d <= 5 ? 0.6 - 0.4 * (d - 1) / 4 : d <= 14 ? 0.2 + 0.5 * (d - 5) / 9 : d <= 26 ? 0.7 + 0.3 * (d - 14) / 12 : 1 - 0.2 * (d - 26); }
+
+  renderVals() {
+    const st = this.state, d = st.day;
+    const X = (x) => 60 + (x - 1) / 27 * 470, Y = (v) => 210 - v * 180;
+    const curve = (k) => { const p = []; for (let x = 1; x <= 28.01; x += 0.25) p.push(X(x).toFixed(1) + "," + Y(this._levels(x)[k]).toFixed(1)); return p.join(" "); };
+    const L = this._levels(d);
+    const PH = [
+      { to: 5, key: "period", title: "Days 1–5 · Menstruation", text: "The uterus lining breaks down and is lost: the period. All four hormones are low. Low oestrogen and progesterone are what release the pituitary gland to start making FSH again." },
+      { to: 13, key: "repair", title: "Days 6–13 · An egg matures, the lining rebuilds", text: "FSH from the pituitary gland makes an egg mature in a follicle in the ovary. The follicle releases oestrogen, which rebuilds the uterus lining. Rising oestrogen then switches FSH off (so only one egg matures) and switches LH on." },
+      { to: 14, key: "ovulation", title: "Day 14 · Ovulation", text: "A sharp surge of LH from the pituitary gland triggers ovulation: the mature egg is released from the ovary." },
+      { to: 28, key: "maintain", title: "Days 15–28 · The lining is maintained", text: "The empty follicle releases progesterone, which keeps the lining thick and ready for an embryo, and inhibits FSH and LH. If no egg is fertilised, progesterone falls, the lining can no longer be kept, and the cycle starts again." },
+    ];
+    const ph = PH.find(p => d <= p.to);
+    const pct = (v) => Math.round(v * 100);
+    return {
+      dkCq: this._deck("dkCq", this.CQ, 5, "hormones-reproduction"),
+      day: d,
+      setDay: (e) => this.setState(s => { const day = Number(e.target.value); const p = PH.find(x => day <= x.to); return { day, seen: { ...s.seen, [p.key]: true } }; }),
+      fshPts: curve("fsh"), lhPts: curve("lh"), oesPts: curve("oes"), proPts: curve("pro"),
+      markX: X(d).toFixed(1),
+      title: ph.title, text: ph.text,
+      liningPct: pct(this._lining(d)),
+      rows: [
+        { name: "FSH", from: "PITUITARY GLAND", col: "#2a6fb0", pct: pct(L.fsh) },
+        { name: "OESTROGEN", from: "OVARIES", col: "#e8590c", pct: pct(L.oes) },
+        { name: "LH", from: "PITUITARY GLAND", col: "#2f7d3a", pct: pct(L.lh) },
+        { name: "PROGESTERONE", from: "OVARIES", col: "#7a4fb5", pct: pct(L.pro) },
+      ],
+      aria: "Hormone levels through a 28 day menstrual cycle. Day " + d + ": " + ph.title,
+      status: Object.keys(st.seen).length + " OF 4 STAGES VISITED",
+    };
+  }
+}
+</script>
+</body>
+</html>
