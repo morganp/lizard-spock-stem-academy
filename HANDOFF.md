@@ -492,3 +492,10 @@ Review of all 173 topic pages for interactivity, then a build pass. None of this
 5. ⬜ `biology/classification` has no numbered FIG caption (§1). Engineering has near-duplicate names (`thermo-fluids` L4 vs `thermofluids` L5; `engineering-materials`, `materials-science`, `materials-engineering`) — fine on the map, confusing in the file tree.
 6. ⬜ Reduced-motion: always-on canvas loops still ignore `prefers-reduced-motion` (bonding and sound-lab respect it or are user-started). Needs a shared pausable loop helper (NOTES-interactivity-ideas.md A5/D).
 7. ⬜ Still open from before: exam-board cross-check, axis-unit sweep on the remaining graphs, GCSE/N5/A-level track filter, narrow-width human QA.
+
+### Second pass, same day (2026-12-04)
+- ✅ **chemistry/periodic-trends** rebuilt: GRAPH 01 predict-the-missing-bar across six trends with real data (first ionisation energy replaces the old made-up "reactivity units"; adds Group 7 and Group 0), FIG. 02 halogen displacement grid (9 predictions), sections for Groups 1, 7 and 0. `lib/trend-bars.js` is now unused. 4 correct predictions completes.
+- ✅ **chemistry/chemical-analysis**: FIG. 02 mystery-salt lab (14 salts; flame, sodium hydroxide, acid, silver nitrate, barium chloride tests; name both ions), TABLE 03 ion tests, sections on precipitates and chromatography Rf.
+- ✅ **chemistry/energetics**: FIG. 02 thermometer predictor (8 reactions), TABLE 01 bond-energy balance for four reactions, bond-energy calculation section. Completion is now 6 correct predictions (was "click both tabs").
+- ✅ **Reversible reactions at L3**: new L3 map node pointing at `equilibria.html`, page relabelled L3–L4 with an exam-board note; TOPICS level updated.
+- Still open from finding 1: empirical formulae; the thin L3 pages organic-intro, atmosphere-climate, salts, word-equations, reactivity-series.
