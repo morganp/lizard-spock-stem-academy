@@ -41,6 +41,18 @@ window.LSA_CHECKS = Object.assign(window.LSA_CHECKS || {}, {
     ["An excited electron drops back to a lower energy level. What does the atom give out?", ["Light of a specific colour", "A proton", "Sound", "An extra electron"], "The energy difference leaves as a photon. Each element has its own set of energy gaps, so its own colours."],
     ["Which electrons decide how an element reacts?", ["The outer-shell electrons", "The innermost electrons", "The electrons in the nucleus", "All electrons equally"], "Bonding involves gaining, losing or sharing outer (valence) electrons. There are no electrons in the nucleus."],
   ],
+  "atomic-structure": [
+    ["An atom has atomic number 17 and mass number 35. How many neutrons does it have?", ["18", "17", "35", "52"], "Neutrons = mass number − atomic number = 35 − 17 = 18."],
+    ["Isotopes of an element have…", ["The same number of protons but different numbers of neutrons", "The same number of neutrons but different numbers of protons", "Different numbers of electrons only", "Different chemical properties"], "Same element, so same protons and same chemistry. Only the mass and the stability of the nucleus differ."],
+    ["A magnesium atom (12 protons) loses two electrons. What is the ion's charge?", ["2+", "2−", "12+", "0"], "It now has 12 protons but only 10 electrons, so two more positive charges than negative."],
+    ["Chlorine is about 75% chlorine-35 and 25% chlorine-37. Its relative atomic mass is…", ["35.5", "36", "35", "37"], "(75 × 35 + 25 × 37) ÷ 100 = 35.5. It is a weighted average, closer to the more common isotope."],
+  ],
+  "balancing-equations": [
+    ["Which numbers may you change when balancing an equation?", ["Only the big numbers in front of the formulae", "Only the small subscript numbers", "Both kinds of number", "Neither"], "Changing a subscript changes the substance itself. H₂O is water; H₂O₂ is hydrogen peroxide."],
+    ["Balance: __ H₂ + O₂ → __ H₂O. The two missing numbers are…", ["2 and 2", "1 and 2", "2 and 1", "4 and 2"], "2H₂ + O₂ → 2H₂O gives 4 hydrogen atoms and 2 oxygen atoms on each side."],
+    ["In N₂ + 3H₂ → 2NH₃, how many hydrogen atoms are on each side?", ["6", "3", "2", "5"], "Left: 3 × 2 = 6. Right: 2 × 3 = 6."],
+    ["What does the state symbol (aq) mean?", ["Dissolved in water", "A liquid", "A gas", "A solid"], "Aqueous means dissolved in water. A pure liquid is (l)."],
+  ],
   "bonding": [
     ["Sodium chloride is held together by…", ["Attraction between oppositely charged ions", "Shared pairs of electrons", "A sea of delocalised electrons", "Weak forces between molecules"], "Sodium transfers an electron to chlorine, making Na⁺ and Cl⁻ ions that attract strongly in a giant lattice."],
     ["Why do metals conduct electricity?", ["Delocalised electrons are free to move", "Their ions move through the solid", "They contain no electrons", "Their atoms are far apart"], "In metallic bonding the outer electrons form a mobile sea that carries charge through the structure."],
