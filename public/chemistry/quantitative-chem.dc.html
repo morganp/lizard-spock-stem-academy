@@ -95,6 +95,35 @@
       <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #554c42;">RELATIVE ATOMIC MASSES: H 1 · C 12 · N 14 · O 16 · Na 23 · Mg 24 · Al 27 · S 32 · Cl 35.5 · Ca 40 · Cu 63.5</div>
     </div>
 
+    <div style="border: 2px solid #2b2620; background: #fff; box-shadow: 6px 6px 0 rgba(43,38,32,0.15); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c;">// FIG. 03 — EMPIRICAL FORMULA: FROM MASSES TO A FORMULA</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6156;">{{ dkEf.status }}</div>
+      </div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; color: #554c42;">The empirical formula is the simplest whole-number ratio of atoms in a compound. Choose your answer, then see the working.</div>
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.3;">{{ dkEf.prompt }}</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #554c42;">{{ dkEf.sub }}</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <sc-for list="{{ dkEf.opts }}" as="dk" hint-placeholder-count="2">
+          <button type="button" onClick="{{ dk.onClick }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; min-height: 44px; padding: 9px 16px; border: 1.5px solid #2b2620; cursor: pointer; background: {{ dk.bg }}; color: #2b2620; border-color: {{ dk.bd }};">{{ dk.label }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ dkEf.answered }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; border-left: 4px solid {{ dkEf.fbCol }}; padding: 8px 14px; background: #faf6ef;">{{ dkEf.fb }}</div>
+        <sc-for list="{{ dkEf.steps }}" as="sp" hint-placeholder-count="0">
+          <div style="display: flex; gap: 10px; align-items: baseline; border: 1.5px solid #2b2620; background: #faf6ef; padding: 8px 12px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c; flex: none;">STEP {{ sp.n }}</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.5;">{{ sp.text }}</span>
+          </div>
+        </sc-for>
+        <div><button type="button" onClick="{{ dkEf.next }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; min-height: 44px; padding: 9px 16px; border: 1.5px solid #2b2620; cursor: pointer; background: #e8590c; color: #faf6ef;">NEXT ▶</button></div>
+      </sc-if>
+    </div>
+
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c; border-top: 1.5px solid #2b2620; padding-top: 18px;">// L3 — MOLAR MASS</div>
       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; line-height: 1.65;">The <strong>molar mass (M)</strong> of a substance — in grams per mole — is just its relative formula mass read off the periodic table. Water (H₂O) is (2×1) + 16 = 18 g/mol, so 18 g of water is exactly one mole of it: 6.02 × 10²³ molecules.</div>
@@ -118,6 +147,11 @@
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c; border-top: 1.5px solid #2b2620; padding-top: 18px;">// L3 — CONCENTRATION</div>
       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; line-height: 1.65;">A solution’s concentration says how much solute is dissolved in each unit of volume: <strong>concentration (g/dm³) = mass (g) ÷ volume (dm³)</strong>. One dm³ is 1000 cm³, so divide a volume in cm³ by 1000 first. <span style="color: #554c42;">Exam boards: concentration in mol/dm³, atom economy and percentage yield are Higher tier or separate-science content at GCSE (AQA, Edexcel, OCR). SQA National 5 uses n = cV with concentration in mol/l. The Level 4 Stoichiometry topic takes these further.</span></div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c; border-top: 1.5px solid #2b2620; padding-top: 18px;">// L3 — EMPIRICAL AND MOLECULAR FORMULAE</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; line-height: 1.65;">To find an empirical formula from experimental masses: <strong>1.</strong> write the mass (or percentage) of each element; <strong>2.</strong> divide each by its relative atomic mass to get moles; <strong>3.</strong> divide every answer by the smallest one; <strong>4.</strong> if you get a half, double everything, and if you get a third, triple it. The <strong>molecular formula</strong> is a whole-number multiple of the empirical formula: ethene C₂H₄ and butene C₄H₈ both have the empirical formula CH₂. <span style="color: #554c42;">Exam boards: empirical formulae from reacting masses are in Edexcel and OCR GCSE and all the international GCSEs; AQA GCSE expects the idea but leaves the calculation to A-level. It is in SQA Higher.</span></div>
     </div>
 
     <x-import component-from-global-scope="quick-check" from="../lib/quick-check.js" topic="quantitative-chem" bank="../lib/checks/chemistry.js" hint-size="100%,420px"></x-import>
@@ -145,7 +179,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { substanceKey: "water", mass: 18, tried: {}, pq: this._newQ(0), qn: 0, pracAns: "", pracRes: null, stepsShown: 0, pracRight: 0 };
+  state = { dkEf: this._deckNew(7), substanceKey: "water", mass: 18, tried: {}, pq: this._newQ(0), qn: 0, pracAns: "", pracRes: null, stepsShown: 0, pracRight: 0 };
 
   componentDidMount() {
     if (window.Progress) window.Progress.markVisited("quantitative-chem");
@@ -212,12 +246,44 @@ class Component extends DCLogic {
     });
   }
 
+  _deckNew(n) { const o = []; for (let i = 0; i < n; i++) o.push(i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; } return { order: o, i: 0, pick: null, right: 0 }; }
+  // generic predict-then-reveal deck: ITEMS = [{ q, sub, opts, a, why, before, after, steps }]
+  _deck(key, ITEMS, need, topic) {
+    const d = this.state[key];
+    const it = ITEMS[d.order[d.i % ITEMS.length]];
+    const answered = d.pick != null;
+    const set = (patch) => this.setState(s => ({ [key]: { ...s[key], ...patch } }));
+    return {
+      prompt: it.q, sub: it.sub || "",
+      swatch: answered ? (it.after || it.before || "#faf6ef") : (it.before || "#faf6ef"),
+      opts: it.opts.map(o => ({
+        label: (answered && o === it.a ? "✓ " : answered && o === d.pick ? "✗ " : "") + o,
+        bg: answered && o === it.a ? "#e4f1e6" : answered && o === d.pick ? "#fbe7dc" : "#faf6ef",
+        bd: answered && o === it.a ? "#2f7d3a" : answered && o === d.pick ? "#a8380a" : "#2b2620",
+        onClick: () => {
+          if (this.state[key].pick != null) return;
+          const right = d.right + (o === it.a ? 1 : 0);
+          if (need && right >= need && window.Progress) window.Progress.markCompleted(topic, { score: right });
+          set({ pick: o, right });
+        },
+      })),
+      answered,
+      fb: (d.pick === it.a ? "✓ Correct. " : "✗ Not quite. ") + it.why,
+      fbCol: d.pick === it.a ? "#2f7d3a" : "#a8380a",
+      steps: answered && it.steps ? it.steps.map((t, k) => ({ n: k + 1, text: t })) : [],
+      next: () => set({ i: d.i + 1, pick: null }),
+      status: d.right + " CORRECT" + (need ? " · " + need + " COMPLETES THE TOPIC" : ""),
+    };
+  }
+  EF = [{"q": "2.4 g of magnesium combines with 1.6 g of oxygen. What is the empirical formula?", "sub": "MASS → MOLES → SIMPLEST WHOLE-NUMBER RATIO", "opts": ["MgO", "Mg₂O", "MgO₂", "Mg₃O₂"], "a": "MgO", "why": "Here is the working.", "steps": ["Moles of Mg = 2.4 ÷ 24 = 0.1.  Moles of O = 1.6 ÷ 16 = 0.1", "Divide both by the smallest (0.1): Mg 1 : O 1", "Empirical formula = MgO"]}, {"q": "11.2 g of iron combines with 4.8 g of oxygen. What is the empirical formula?", "sub": "MASS → MOLES → SIMPLEST WHOLE-NUMBER RATIO", "opts": ["FeO", "Fe₂O₃", "Fe₃O₂", "FeO₂"], "a": "Fe₂O₃", "why": "Here is the working.", "steps": ["Moles of Fe = 11.2 ÷ 56 = 0.2.  Moles of O = 4.8 ÷ 16 = 0.3", "Divide both by the smallest (0.2): Fe 1 : O 1.5", "A formula needs whole numbers, so double both: Fe 2 : O 3", "Empirical formula = Fe₂O₃"]}, {"q": "A compound is 75% carbon and 25% hydrogen by mass. What is its empirical formula?", "sub": "MASS → MOLES → SIMPLEST WHOLE-NUMBER RATIO", "opts": ["CH", "CH₂", "CH₃", "CH₄"], "a": "CH₄", "why": "Here is the working.", "steps": ["Imagine 100 g: 75 g of C and 25 g of H", "Moles of C = 75 ÷ 12 = 6.25.  Moles of H = 25 ÷ 1 = 25", "Divide both by the smallest (6.25): C 1 : H 4", "Empirical formula = CH₄"]}, {"q": "12.7 g of copper combines with 1.6 g of oxygen. What is the empirical formula?", "sub": "MASS → MOLES → SIMPLEST WHOLE-NUMBER RATIO", "opts": ["CuO", "Cu₂O", "CuO₂", "Cu₃O"], "a": "Cu₂O", "why": "Here is the working.", "steps": ["Moles of Cu = 12.7 ÷ 63.5 = 0.2.  Moles of O = 1.6 ÷ 16 = 0.1", "Divide both by the smallest (0.1): Cu 2 : O 1", "Empirical formula = Cu₂O (this is the red oxide of copper, not the black CuO)"]}, {"q": "A compound is 40% sulfur and 60% oxygen by mass. What is its empirical formula?", "sub": "MASS → MOLES → SIMPLEST WHOLE-NUMBER RATIO", "opts": ["SO", "SO₂", "SO₃", "S₂O₃"], "a": "SO₃", "why": "Here is the working.", "steps": ["Imagine 100 g: 40 g of S and 60 g of O", "Moles of S = 40 ÷ 32 = 1.25.  Moles of O = 60 ÷ 16 = 3.75", "Divide both by the smallest (1.25): S 1 : O 3", "Empirical formula = SO₃"]}, {"q": "5.4 g of aluminium combines with 4.8 g of oxygen. What is the empirical formula?", "sub": "MASS → MOLES → SIMPLEST WHOLE-NUMBER RATIO", "opts": ["AlO", "Al₂O₃", "Al₃O₂", "AlO₃"], "a": "Al₂O₃", "why": "Here is the working.", "steps": ["Moles of Al = 5.4 ÷ 27 = 0.2.  Moles of O = 4.8 ÷ 16 = 0.3", "Divide both by the smallest (0.2): Al 1 : O 1.5", "Double both to get whole numbers: Al 2 : O 3", "Empirical formula = Al₂O₃"]}, {"q": "A compound has empirical formula CH₂ and relative formula mass 56. What is its molecular formula?", "sub": "MASS → MOLES → SIMPLEST WHOLE-NUMBER RATIO", "opts": ["C₂H₄", "C₃H₆", "C₄H₈", "C₅H₁₀"], "a": "C₄H₈", "why": "Here is the working.", "steps": ["Mass of one CH₂ unit = 12 + 2 = 14", "Number of units = 56 ÷ 14 = 4", "Molecular formula = 4 × CH₂ = C₄H₈"]}];
+
   renderVals() {
     const sub = this.substances.find(s => s.key === this.state.substanceKey) || this.substances[0];
     const moles = this.state.mass / sub.M;
     const particles = moles * 6.02e23;
     const st = this.state, pq = st.pq;
     return {
+      dkEf: this._deck("dkEf", this.EF, 0, "quantitative-chem"),
       pq, pracAns: st.pracAns,
       setPracAns: (e) => this.setState({ pracAns: e.target.value, pracRes: null }),
       pracCheck: () => {
