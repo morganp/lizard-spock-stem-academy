@@ -149,7 +149,7 @@
     "atmosphere-climate": { label: "Atmosphere & Climate", level: "L3" },
     "salts": { label: "Acids, Bases & Salts", level: "L3" },
     "stoichiometry": { label: "Stoichiometry", level: "L4" },
-    "equilibria": { label: "Equilibria & Le Chatelier", level: "L4" },
+    "equilibria": { label: "Reversible Reactions & Equilibria", level: "L3-L4" },
     "redox": { label: "Redox & Oxidation Numbers", level: "L4" },
     "enthalpy": { label: "Enthalpy & Hess's Law", level: "L4" },
     "further-organic": { label: "Further Organic", level: "L4" },
