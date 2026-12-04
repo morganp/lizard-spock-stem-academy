@@ -115,6 +115,8 @@ class Component extends DCLogic {
       { id: "bodysys", l: 2, label: "Body systems", href: "body-systems.html" },
 
       { id: "cellbio", l: 3, label: "Cell biology", href: "cells.html" },
+      { id: "micro3", l: 3, label: "Microscopes", href: "microscopy.html" },
+      { id: "hormones3", l: 3, label: "Hormones & reproduction", href: "hormones-reproduction.html" },
       { id: "celltransport3", l: 3, label: "Transport in & out of cells", href: "cell-transport.html" },
       { id: "organ", l: 3, label: "Organisation", href: "organisation.html" },
       { id: "infection", l: 3, label: "Infection & response", href: "infection.html" },
@@ -144,7 +146,7 @@ class Component extends DCLogic {
 
     const links = [
       ["class1", "classvar"], ["lifecyc", "repro"], ["habitats", "ecosys"], ["humanbody", "bodysys"], ["plants1", "cells"],
-      ["cells", "cellbio"], ["classvar", "natsel"], ["digestion", "organ"], ["repro", "genetics"], ["ecosys", "ecology"], ["evo1", "natsel"], ["bodysys", "organ"], ["bodysys", "homeo"],
+      ["cells", "cellbio"], ["cells", "micro3"], ["repro", "hormones3"], ["hormones3", "control"], ["classvar", "natsel"], ["digestion", "organ"], ["repro", "genetics"], ["ecosys", "ecology"], ["evo1", "natsel"], ["bodysys", "organ"], ["bodysys", "homeo"],
       ["cells", "inout2"], ["inout2", "celltransport3"], ["cellbio", "celltransport3"], ["celltransport3", "celltrans"],
       ["cellbio", "celltrans"], ["genetics", "dnagen"], ["bioener", "metab"], ["homeo", "control"], ["organ", "animphys"], ["cellbio", "bioener"], ["organ", "infection"], ["plants1", "plantphys"],
       ["celltrans", "biochem"], ["dnagen", "genomics"], ["metab", "biopath"], ["celltrans", "celldiv"], ["control", "homeodet"], ["infection", "immuno"], ["ecology", "popns"], ["natsel", "speciation"], ["dnagen", "genetech"],
@@ -222,6 +224,8 @@ class Component extends DCLogic {
       { key: "reproduction", level: "L2", title: "Reproduction Basics", desc: "Take a flower apart, follow pollen to a new plant, and sort sexual from asexual.", href: "reproduction.html" },
       { key: "evolution-intro", level: "L2", title: "Evolution Intro", desc: "Run a peppered-moth population and watch natural selection shift its colour.", href: "evolution-intro.html" },
       { key: "body-systems", level: "L2", title: "Body Systems", desc: "Light up each organ system on a body, then scale a cell up to a whole organism.", href: "body-systems.html" },
+      { key: "microscopy", level: "L3", title: "Microscopes & Magnification", desc: "Zoom from an ant to an atom, see where light microscopes give up, and practise magnification sums.", href: "microscopy.html" },
+      { key: "hormones-reproduction", level: "L3", title: "Hormones & the Menstrual Cycle", desc: "Scrub through 28 days of FSH, LH, oestrogen and progesterone; contraception and IVF.", href: "hormones-reproduction.html" },
       { key: "cells", level: "L2-L3", title: "Cells", desc: "Click through a plant and an animal cell — every organelle labelled with its job.", href: "cells.html" },
       { key: "food-webs", level: "L2-L3", title: "Ecosystems & Food Webs", desc: "Build a food web, then remove a species and watch the effects ripple through.", href: "food-webs.html" },
       { key: "genetics", level: "L3", title: "Inheritance & Genetics", desc: "Cross two pea plants and read the offspring straight off a live Punnett square.", href: "genetics.html" },

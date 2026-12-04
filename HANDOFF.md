@@ -499,3 +499,32 @@ Review of all 173 topic pages for interactivity, then a build pass. None of this
 - ✅ **chemistry/energetics**: FIG. 02 thermometer predictor (8 reactions), TABLE 01 bond-energy balance for four reactions, bond-energy calculation section. Completion is now 6 correct predictions (was "click both tabs").
 - ✅ **Reversible reactions at L3**: new L3 map node pointing at `equilibria.html`, page relabelled L3–L4 with an exam-board note; TOPICS level updated.
 - Still open from finding 1: empirical formulae; the thin L3 pages organic-intro, atmosphere-climate, salts, word-equations, reactivity-series.
+
+## ROUND 2 (2026-12-04, late) — phone layout, chemistry L3 finish, physics & biology gap review
+Same caveat as the first pass: logic exercised in Node, markup checked for balance and unresolved holes, nothing opened in a browser.
+
+### Phone layout
+- ✅ All 26 canvas components in `lib/` now scale down with their container (`max-width: 100%`, `height: auto`, fixed aspect ratio). None of them read pointer positions except `state-fsm.js`, whose click mapping now allows for the scaling. Page chrome (nav bar, 40px side padding) was not changed.
+
+### Chemistry L3 finished
+- ✅ Shared pattern: a predict-then-reveal "deck" (`_deckNew` / `_deck` methods pasted into each page's logic class; data arrays of `{q, sub, opts, a, why, before, after, steps}`).
+- organic-intro: bromine-water test deck (5 completes), naming deck, naming + combustion sections.
+- word-equations: chemical-or-physical deck, finish-the-equation deck (5 completes), five reaction patterns.
+- reactivity-series: displacement deck with before/after solution colours; carbon/hydrogen in the series and extraction.
+- salts: name-the-salt deck; put-the-method-in-order for copper sulfate crystals; soluble vs insoluble methods.
+- atmosphere-climate: GRAPH 01 4.6-billion-year composition slider (illustrative values, flagged), pollutants table, carbon footprint.
+- quantitative-chem: FIG. 03 empirical formula deck with worked steps.
+
+### Physics L3 gaps found and filled
+- ✅ NEW `physics/stopping-distances` — thinking + braking distance (Highway Code figures), distance–speed graph, thinking-or-braking deck (6 completes), skydiver v–t graph with force bars.
+- ✅ NEW `physics/mains-grid` — I²R loss at four transmission voltages, transformer turns-ratio figure, fuse deck (5 completes), three-wires table.
+- ✅ electricity: I–V characteristics graph (resistor, filament lamp, diode); thermistor/LDR section.
+- ✅ radioactivity: right-radiation-for-the-job deck (5 completes); irradiation vs contamination; fission and fusion.
+- ✅ energy: drop-it figure linking Ep = mgh and Ek = ½mv² (the L3 page had neither equation).
+- ⬜ Still missing at L3: distance–time graphs and scalars/vectors (forces-motion only has velocity–time); lenses and ray diagrams; static electricity; Fleming's left-hand rule; pressure in fluids / upthrust beyond a mention; black-body radiation.
+
+### Biology L3 gaps found and filled
+- ✅ NEW `biology/microscopy` — log-scale "ant to atom" zoom with eye / light / electron limits, magnification deck with working (5 completes), comparison table.
+- ✅ NEW `biology/hormones-reproduction` — 28-day cycle graph of FSH, oestrogen, LH, progesterone with lining thickness; hormone table; contraception deck (5 completes); IVF section.
+- ✅ cells: stem cells deck + specialisation section. infection: communicable-or-not deck, drug-development ordering, risk factors, placebos. genetics: sex-determination square, selective breeding / genetic engineering / cloning deck.
+- ⬜ Still missing at L3: plant hormones and tropisms; the kidney and dialysis (only at L5); DNA structure and protein synthesis at L3 (only at L4); culturing microorganisms / aseptic technique; the eye and the brain; plant diseases beyond a mention; decay and the water cycle in ecology; food security.

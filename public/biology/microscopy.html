@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microscopes & magnification</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #faf6ef; background-image: repeating-linear-gradient(0deg, rgba(43,38,32,0.05) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(43,38,32,0.05) 0 1px, transparent 1px 24px); }
+  </style>
+  <script src="../lib/progress-store.js"></script>
+</helmet>
+
+<div style="min-height: 100vh; color: #2b2620; display: flex; flex-direction: column;" data-screen-label="Microscopy">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 32px; border-bottom: 1.5px solid #2b2620; background: rgba(250,246,239,0.9);">
+    <a href="../index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #2b2620;">
+      <div style="width: 36px; height: 36px; border: 2px solid #2b2620; display: grid; place-items: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 16px; background: #e8590c; color: #faf6ef;">Ls</div>
+      <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.02em;">Lizard-Spock STEM Academy</div>
+    </a>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6b6156;"><a href="../index.html" style="color: #6b6156; text-decoration: none;" style-hover="color: #2b2620;">HOME</a> / <a href="biology.html" style="color: #6b6156; text-decoration: none;" style-hover="color: #2b2620;">BIOLOGY</a> / LEVEL L3</span>
+      <a href="biology.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #2b2620; border: 1.5px solid #2b2620; padding: 7px 14px; text-decoration: none; background: #faf6ef;">← BIOLOGY MAP</a>
+    </div>
+  </div>
+
+  <div style="max-width: 900px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 48px 32px 72px; display: flex; flex-direction: column; gap: 40px;">
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: #e8590c;">// BIOLOGY — LEVEL L3 (GCSE / NATIONAL 5)</div>
+      <h1 style="font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 48px; line-height: 1.02; letter-spacing: -0.03em; margin: 0; text-wrap: balance;">Microscopes: seeing what the eye cannot</h1>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; line-height: 1.55; color: #554c42;">Almost everything in cell biology was invisible until someone built a better microscope. Magnifying is the easy part; seeing detail is the hard part.</div>
+    </div>
+
+    <div style="border: 2px solid #2b2620; background: #fff; box-shadow: 6px 6px 0 rgba(43,38,32,0.15); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c;">// FIG. 01 — HOW SMALL CAN YOU SEE? FROM AN ANT TO AN ATOM</div>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600;">
+        <span>MAGNIFICATION: {{ magLabel }}</span>
+        <input type="range" min="0" max="6" step="0.1" value="{{ zoom }}" onChange="{{ setZoom }}" style="width: 100%; min-height: 44px;">
+        <span style="display: flex; justify-content: space-between; font-weight: 500; color: #554c42;"><span>×1 (YOUR EYE)</span><span>×1 MILLION</span></span>
+      </label>
+      <div role="img" aria-label="{{ scaleAria }}" style="overflow-x: auto;">
+        <div style="min-width: 640px; padding: 0 44px;">
+          <div style="position: relative; height: 112px;">
+            <sc-for list="{{ things }}" as="th" hint-placeholder-count="6">
+              <div style="position: absolute; left: {{ th.left }}%; top: {{ th.top }}px; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; white-space: nowrap; padding: 4px 6px; border: 1.5px solid #2b2620; background: {{ th.bg }}; color: {{ th.fg }};">{{ th.name }}</div>
+            </sc-for>
+          </div>
+          <div style="position: relative; height: 26px;">
+            <div style="position: absolute; left: 0; width: 25%; top: 0; bottom: 0; background: #d8d0c4; border: 1.5px solid #2b2620; box-sizing: border-box;"></div>
+            <div style="position: absolute; left: 25%; width: 33.75%; top: 0; bottom: 0; background: #cfe0f0; border: 1.5px solid #2b2620; box-sizing: border-box;"></div>
+            <div style="position: absolute; left: 58.75%; width: 41.25%; top: 0; bottom: 0; background: #f6d9c4; border: 1.5px solid #2b2620; box-sizing: border-box;"></div>
+            <div style="position: absolute; left: {{ needPos }}%; top: -8px; bottom: -8px; border-left: 4px solid #2b2620; transition: left 0.2s ease;"></div>
+          </div>
+          <div style="position: relative; height: 18px; margin-top: 8px;"><span style="position: absolute; left: 0.0%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #554c42; white-space: nowrap;">1 cm</span><span style="position: absolute; left: 12.5%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #554c42; white-space: nowrap;">1 mm</span><span style="position: absolute; left: 25.0%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #554c42; white-space: nowrap;">0.1 mm</span><span style="position: absolute; left: 37.5%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #554c42; white-space: nowrap;">10 µm</span><span style="position: absolute; left: 50.0%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #554c42; white-space: nowrap;">1 µm</span><span style="position: absolute; left: 62.5%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #554c42; white-space: nowrap;">0.1 µm</span><span style="position: absolute; left: 75.0%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #554c42; white-space: nowrap;">10 nm</span><span style="position: absolute; left: 87.5%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #554c42; white-space: nowrap;">1 nm</span><span style="position: absolute; left: 100.0%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #554c42; white-space: nowrap;">0.1 nm</span></div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; text-align: center; margin-top: 4px;">SIZE (LOGARITHMIC SCALE: EACH STEP IS 10 TIMES SMALLER) →</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #554c42;">
+        <span><span style="display: inline-block; width: 13px; height: 13px; background: #d8d0c4; border: 1.5px solid #2b2620; vertical-align: -2px;"></span> EYE</span>
+        <span><span style="display: inline-block; width: 13px; height: 13px; background: #cfe0f0; border: 1.5px solid #2b2620; vertical-align: -2px;"></span> LIGHT MICROSCOPE (DOWN TO 0.2 µm)</span>
+        <span><span style="display: inline-block; width: 13px; height: 13px; background: #f6d9c4; border: 1.5px solid #2b2620; vertical-align: -2px;"></span> ELECTRON MICROSCOPE ONLY</span>
+        <span><span style="display: inline-block; width: 0; height: 14px; border-left: 4px solid #2b2620; vertical-align: -2px; margin-right: 4px;"></span> SMALLEST DETAIL AT THIS MAGNIFICATION</span>
+        <span><span style="display: inline-block; width: 13px; height: 13px; background: #e8590c; border: 1.5px solid #2b2620; vertical-align: -2px;"></span> BIG ENOUGH TO SEE NOW</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;">
+        <div style="border: 1.5px solid #2b2620; background: #faf6ef; padding: 10px 12px; font-family: 'IBM Plex Mono', monospace;"><div style="font-size: 10px; color: #554c42;">SMALLEST DETAIL YOU COULD SEE</div><div style="font-size: 16px; font-weight: 600;">{{ need }}</div></div>
+        <div style="border: 1.5px solid #2b2620; background: #faf6ef; padding: 10px 12px; font-family: 'IBM Plex Mono', monospace;"><div style="font-size: 10px; color: #554c42;">INSTRUMENT NEEDED</div><div style="font-size: 16px; font-weight: 600;">{{ toolName }}</div></div>
+      </div>
+      <div role="status" style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; border-left: 4px solid #e8590c; padding: 8px 14px; background: #faf6ef;">{{ toolText }}</div>
+    </div>
+
+    <div style="border: 2px solid #2b2620; background: #fff; box-shadow: 6px 6px 0 rgba(43,38,32,0.15); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c;">// FIG. 02 — MAGNIFICATION CALCULATIONS</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6156;">{{ dkMq.status }}</div>
+      </div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; color: #554c42;">Three quantities, one triangle: image size = actual size × magnification. Get both sizes into the same unit before you divide.</div>
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.3;">{{ dkMq.prompt }}</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #554c42;">{{ dkMq.sub }}</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <sc-for list="{{ dkMq.opts }}" as="dk" hint-placeholder-count="2">
+          <button type="button" onClick="{{ dk.onClick }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; min-height: 44px; padding: 9px 16px; border: 1.5px solid #2b2620; cursor: pointer; background: {{ dk.bg }}; color: #2b2620; border-color: {{ dk.bd }};">{{ dk.label }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ dkMq.answered }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; border-left: 4px solid {{ dkMq.fbCol }}; padding: 8px 14px; background: #faf6ef;">{{ dkMq.fb }}</div>
+        <sc-for list="{{ dkMq.steps }}" as="sp" hint-placeholder-count="0">
+          <div style="display: flex; gap: 10px; align-items: baseline; border: 1.5px solid #2b2620; background: #faf6ef; padding: 8px 12px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c; flex: none;">STEP {{ sp.n }}</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.5;">{{ sp.text }}</span>
+          </div>
+        </sc-for>
+        <div><button type="button" onClick="{{ dkMq.next }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; min-height: 44px; padding: 9px 16px; border: 1.5px solid #2b2620; cursor: pointer; background: #e8590c; color: #faf6ef;">NEXT ▶</button></div>
+      </sc-if>
+    </div>
+
+    <div style="border: 2px solid #2b2620; background: #fff; box-shadow: 6px 6px 0 rgba(43,38,32,0.15); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c;">// TABLE 01 — LIGHT MICROSCOPE vs ELECTRON MICROSCOPE</div>
+      <div style="overflow-x: auto;">
+        <table style="border-collapse: collapse; width: 100%; min-width: 520px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; line-height: 1.45;">
+          <thead><tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;"></th><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">LIGHT MICROSCOPE</th><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">ELECTRON MICROSCOPE</th></tr></thead>
+          <tbody>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">USES</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">A beam of light and glass lenses</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">A beam of electrons and magnets</td></tr>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">MAXIMUM USEFUL MAGNIFICATION</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">About ×1500</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">×500 000 or more</td></tr>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">RESOLUTION (SMALLEST DETAIL)</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">About 0.2 µm</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">About 0.1 nm: two thousand times finer</td></tr>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">CAN SHOW</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Cells, nuclei, chloroplasts, large bacteria</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Ribosomes, membranes, the inside of mitochondria, viruses</td></tr>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">LIVING SPECIMENS?</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Yes</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">No: the specimen is in a vacuum</td></tr>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">COLOUR?</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Yes</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">No: black and white (colour is added afterwards)</td></tr>
+            <tr><th style="border: 1.5px solid #2b2620; padding: 7px 10px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #faf6ef;">COST AND SIZE</th><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Cheap, portable</td><td style="border: 1.5px solid #2b2620; padding: 7px 10px;">Very expensive, fills a room</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c; border-top: 1.5px solid #2b2620; padding-top: 18px;">// L3 — MAGNIFICATION IS NOT RESOLUTION</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; line-height: 1.65;"><strong>Magnification</strong> is how many times bigger the image is than the object. <strong>Resolution</strong> is the smallest distance apart two points can be and still be seen as two. You can magnify a blurry image as much as you like and it stays blurry, which is why a light microscope tops out at about ×1500. Electron microscopes, invented in the 1930s, resolve detail thousands of times finer, and they are how we learned what is inside a cell: ribosomes, the folded membrane inside mitochondria, and viruses.</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c; border-top: 1.5px solid #2b2620; padding-top: 18px;">// L3 — UNITS AND USING THE MICROSCOPE</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; line-height: 1.65;"><strong>1 mm = 1000 µm (micrometres)</strong> and <strong>1 µm = 1000 nm (nanometres)</strong>. Most cells are 10 to 100 µm across. When you use a light microscope: start with the <em>lowest-power</em> objective lens, bring the stage close to the lens while watching from the side, then focus by moving it <em>away</em> with the coarse focus, and sharpen with the fine focus before switching to a higher power. <span style="color: #554c42;">Exam boards: the magnification equation and a microscopy practical are required by AQA, Edexcel and OCR at GCSE; standard form answers are Higher tier. SQA National 5 covers cell ultrastructure and size but leaves the electron microscope comparison to Higher.</span></div>
+    </div>
+
+    <x-import component-from-global-scope="quick-check" from="../lib/quick-check.js" topic="microscopy" bank="../lib/checks/biology.js" hint-size="100%,420px"></x-import>
+    <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1.5px solid #2b2620; padding-top: 18px; margin-top: 8px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c;">// REFERENCES &amp; FURTHER READING</div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <a href="https://en.wikipedia.org/wiki/Microscope" target="_blank" rel="noopener" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #2a6fb0; text-decoration: none;" style-hover="text-decoration: underline;">Wikipedia — Microscope ↗</a>
+        <a href="https://en.wikipedia.org/wiki/Optical_resolution" target="_blank" rel="noopener" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #2a6fb0; text-decoration: none;" style-hover="text-decoration: underline;">Wikipedia — Optical resolution ↗</a>
+        <a href="https://en.wikipedia.org/wiki/Electron_microscope" target="_blank" rel="noopener" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #2a6fb0; text-decoration: none;" style-hover="text-decoration: underline;">Wikipedia — Electron microscope ↗</a>
+        <a href="https://www.bbc.co.uk/bitesize/subjects/zs6hvcw" target="_blank" rel="noopener" style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #2a6fb0; text-decoration: none;" style-hover="text-decoration: underline;">BBC Bitesize — Science (biology) ↗</a>
+      </div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: #6b6156;">Cross-check against your own exam board's specification (AQA, Edexcel, OCR, SQA).</div>
+    </div>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; border-top: 1.5px solid #2b2620; padding-top: 24px;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6156; width: 100%;">NEXT AT THIS LEVEL</span>
+      <a href="cell-transport.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; background: #e8590c; color: #faf6ef; padding: 13px 22px; border: 2px solid #2b2620; box-shadow: 4px 4px 0 #2b2620; text-decoration: none;">Transport In & Out of Cells →</a>
+      <a href="cell-biology-detail.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; background: #faf6ef; color: #2b2620; padding: 13px 22px; border: 2px solid #2b2620; text-decoration: none;">Level up: Cell Biology in Detail (L4)</a>
+      <a href="biology.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; background: #faf6ef; color: #2b2620; padding: 13px 22px; border: 2px solid #2b2620; text-decoration: none;">Biology map</a>
+    </div>
+  </div>
+
+  <div style="border-top: 1.5px solid #2b2620; padding: 14px 32px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6b6156; display: flex; justify-content: space-between; margin-top: auto;">
+    <span>Lizard-Spock STEM Academy — learn by doing</span><span>BIOLOGY / MICROSCOPY</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  MQ = [{"q": "A cell is really 0.05 mm wide. In a drawing it is 20 mm wide. What is the magnification?", "sub": "MAGNIFICATION = IMAGE SIZE ÷ ACTUAL SIZE", "opts": ["×40", "×400", "×1000", "×4000"], "a": "×400", "why": "Here is the working.", "steps": ["Both sizes are already in mm", "Magnification = image ÷ actual = 20 ÷ 0.05", "= ×400"]}, {"q": "An image is 30 mm wide at a magnification of ×1000. How big is the real object?", "sub": "MAGNIFICATION = IMAGE SIZE ÷ ACTUAL SIZE", "opts": ["3 µm", "30 µm", "300 µm", "30 mm"], "a": "30 µm", "why": "Here is the working.", "steps": ["Actual size = image ÷ magnification = 30 ÷ 1000 = 0.03 mm", "Convert to micrometres: 0.03 × 1000", "= 30 µm"]}, {"q": "A microscope has a ×10 eyepiece and a ×40 objective lens. What is the total magnification?", "sub": "MAGNIFICATION = IMAGE SIZE ÷ ACTUAL SIZE", "opts": ["×50", "×400", "×4", "×4000"], "a": "×400", "why": "Here is the working.", "steps": ["Total magnification = eyepiece × objective", "= 10 × 40 = ×400"]}, {"q": "A red blood cell is 8 µm across. How wide is its image at ×5000?", "sub": "MAGNIFICATION = IMAGE SIZE ÷ ACTUAL SIZE", "opts": ["4 mm", "40 mm", "400 mm", "0.4 mm"], "a": "40 mm", "why": "Here is the working.", "steps": ["Image = actual × magnification = 8 × 5000 = 40 000 µm", "Convert to mm: 40 000 ÷ 1000", "= 40 mm"]}, {"q": "What is 0.02 mm in micrometres?", "sub": "MAGNIFICATION = IMAGE SIZE ÷ ACTUAL SIZE", "opts": ["2 µm", "20 µm", "200 µm", "0.00002 µm"], "a": "20 µm", "why": "Here is the working.", "steps": ["1 mm = 1000 µm", "0.02 × 1000 = 20 µm"]}, {"q": "An image is 45 mm wide. The real structure is 15 µm wide. What is the magnification?", "sub": "MAGNIFICATION = IMAGE SIZE ÷ ACTUAL SIZE", "opts": ["×3", "×300", "×3000", "×675"], "a": "×3000", "why": "Here is the working.", "steps": ["Put both in the same unit first: 45 mm = 45 000 µm", "Magnification = 45 000 ÷ 15", "= ×3000"]}, {"q": "A bacterium is 2 µm long. How long is its image at ×20 000?", "sub": "MAGNIFICATION = IMAGE SIZE ÷ ACTUAL SIZE", "opts": ["4 mm", "40 mm", "400 mm", "10 mm"], "a": "40 mm", "why": "Here is the working.", "steps": ["Image = 2 × 20 000 = 40 000 µm", "= 40 mm"]}];
+  // name, size in metres
+  THINGS = [["Ant", 5e-3], ["Width of a hair", 1e-4], ["Plant cell", 5e-5], ["Animal cell", 2e-5], ["Red blood cell", 7e-6], ["Bacterium", 2e-6], ["Mitochondrion", 1e-6], ["Virus", 1e-7], ["Ribosome", 2.5e-8], ["Width of DNA", 2e-9], ["Atom", 1e-10]];
+  state = { dkMq: this._deckNew(7), zoom: 2 };
+
+  componentDidMount() {
+    if (window.Progress) window.Progress.markVisited("microscopy");
+  }
+
+  _deckNew(n) { const o = []; for (let i = 0; i < n; i++) o.push(i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; } return { order: o, i: 0, pick: null, right: 0 }; }
+  // generic predict-then-reveal deck: ITEMS = [{ q, sub, opts, a, why, before, after, steps }]
+  _deck(key, ITEMS, need, topic) {
+    const d = this.state[key];
+    const it = ITEMS[d.order[d.i % ITEMS.length]];
+    const answered = d.pick != null;
+    const set = (patch) => this.setState(s => ({ [key]: { ...s[key], ...patch } }));
+    return {
+      prompt: it.q, sub: it.sub || "",
+      swatch: answered ? (it.after || it.before || "#faf6ef") : (it.before || "#faf6ef"),
+      opts: it.opts.map(o => ({
+        label: (answered && o === it.a ? "✓ " : answered && o === d.pick ? "✗ " : "") + o,
+        bg: answered && o === it.a ? "#e4f1e6" : answered && o === d.pick ? "#fbe7dc" : "#faf6ef",
+        bd: answered && o === it.a ? "#2f7d3a" : answered && o === d.pick ? "#a8380a" : "#2b2620",
+        onClick: () => {
+          if (this.state[key].pick != null) return;
+          const right = d.right + (o === it.a ? 1 : 0);
+          if (need && right >= need && window.Progress) window.Progress.markCompleted(topic, { score: right });
+          set({ pick: o, right });
+        },
+      })),
+      answered,
+      fb: (d.pick === it.a ? "✓ Correct. " : "✗ Not quite. ") + it.why,
+      fbCol: d.pick === it.a ? "#2f7d3a" : "#a8380a",
+      steps: answered && it.steps ? it.steps.map((t, k) => ({ n: k + 1, text: t })) : [],
+      next: () => set({ i: d.i + 1, pick: null }),
+      status: d.right + " CORRECT" + (need ? " · " + need + " COMPLETES THE TOPIC" : ""),
+    };
+  }
+
+  renderVals() {
+    const st = this.state;
+    const mag = Math.pow(10, st.zoom);                 // slider is log10 of the magnification
+    const magLabel = mag >= 1e6 ? "×" + (mag / 1e6).toFixed(mag >= 1e7 ? 0 : 1) + " million" : "×" + Math.round(mag).toLocaleString("en-GB");
+    const need = 1e-4 / mag;                           // the eye resolves about 0.1 mm, so this is the detail needed
+    const n2 = (x) => String(Number(x.toPrecision(2)));
+    const fmt = (m) => m >= 0.999e-3 ? n2(m * 1e3) + " mm" : m >= 0.999e-6 ? n2(m * 1e6) + " µm" : n2(m * 1e9) + " nm";
+    const pos = (m) => (Math.log10(1e-2) - Math.log10(m)) / 8 * 100; // 1 cm at the left, 0.1 nm at the right
+    const tool = mag <= 1.5 ? "eye" : need >= 2e-7 ? "light" : need >= 1e-10 ? "electron" : "none";
+    const TEXT = {
+      eye: "No instrument needed. The unaided eye can separate two points about 0.1 mm apart.",
+      light: "A light microscope can do this. Its limit is about 0.2 µm, enough for cells, nuclei and large bacteria.",
+      electron: "A light microscope cannot do this however powerful the lenses: light’s wavelength blurs anything smaller than about 0.2 µm, so more magnification just gives a bigger blur. You need an electron microscope, which uses a beam of electrons with a far shorter wavelength.",
+      none: "Beyond even an electron microscope.",
+    };
+    return {
+      dkMq: this._deck("dkMq", this.MQ, 5, "microscopy"),
+      zoom: st.zoom, setZoom: (e) => this.setState({ zoom: Number(e.target.value) }),
+      magLabel, need: fmt(need), needPos: Math.max(0, Math.min(100, pos(need))).toFixed(1),
+      toolText: TEXT[tool],
+      toolName: tool === "eye" ? "UNAIDED EYE" : tool === "light" ? "LIGHT MICROSCOPE" : "ELECTRON MICROSCOPE",
+      things: this.THINGS.map((t, k) => ({
+        name: t[0], size: fmt(t[1]), left: pos(t[1]).toFixed(1), top: (k % 4) * 27,
+        seen: t[1] >= need * 0.999,
+        bg: t[1] >= need * 0.999 ? "#e8590c" : "#fff", fg: t[1] >= need * 0.999 ? "#faf6ef" : "#2b2620",
+        apparent: t[1] * mag >= 1 ? (t[1] * mag).toPrecision(2) + " m" : t[1] * mag >= 1e-3 ? (t[1] * mag * 1e3).toPrecision(2) + " mm" : "too small to see",
+      })),
+      scaleAria: "Scale from one centimetre down to a tenth of a nanometre. At " + magLabel + " the smallest detail visible is " + fmt(need),
+    };
+  }
+}
+</script>
+</body>
+</html>
