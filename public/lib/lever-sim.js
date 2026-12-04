@@ -118,10 +118,10 @@
       const w = Number(this.getAttribute("width") || 700);
       const h = Number(this.getAttribute("height") || 340);
       this._wrap = document.createElement("div");
-      this._wrap.style.cssText = "width:" + w + "px;";
+      this._wrap.style.cssText = "width:" + w + "px; max-width:100%;";
       this._cv = document.createElement("canvas");
       this._cv.width = w; this._cv.height = h - 56;
-      this._cv.style.cssText = "width:100%; height:" + (h - 56) + "px; border:2px solid " + INK + "; background:#fff; display:block;";
+      this._cv.style.cssText = "width:100%; height:auto; aspect-ratio:" + w + " / " + (h - 56) + "; border:2px solid " + INK + "; background:#fff; display:block;";
       this._read = document.createElement("div");
       this._read.style.cssText = "display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;";
       this._wrap.appendChild(this._cv); this._wrap.appendChild(this._read);
