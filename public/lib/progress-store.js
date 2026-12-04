@@ -3,10 +3,13 @@
 // Public API:
 //   Progress.markVisited(id)
 //   Progress.markCompleted(id, meta)      meta optional e.g. {score, total}
-//   Progress.get()                        -> {visited:{}, completed:{}}
+//   Progress.get()                        -> {visited:{}, completed:{}, checks:{}}
 //   Progress.onChange(cb)                 -> unsubscribe fn
 //   Progress.isVisited(id) / isCompleted(id)
 //   Progress.TOPICS                       -> id -> {label, level} registry used by the map + progress page
+//   Progress.SUBJECTS / subjectOf(id) / hrefFor(id, base)   -> subject folders and page links
+//   Progress.recordCheck(id, score, total) / checkFor(id)   -> end-of-topic quick-check scores (best kept)
+//   Progress.recent(n)                    -> recently opened, not-yet-completed topic ids
 //   Progress.signIn() / Progress.signOutUser()
 //   Progress.onAuthChange(cb)             -> unsubscribe fn; cb receives {user, syncing} (user null = signed out)
 //   Progress.authUser()                   -> current firebase user or null
@@ -30,9 +33,9 @@
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) { const st = JSON.parse(raw); if (!st.checks) st.checks = {}; return st; }
     } catch (e) {}
-    return { visited: {}, completed: {} };
+    return { visited: {}, completed: {}, checks: {} };
   }
   function save(state, opts) {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
@@ -57,7 +60,13 @@
       const cur = completed[id];
       completed[id] = (!cur || (b.completed[id].at || 0) > (cur.at || 0)) ? b.completed[id] : cur;
     });
-    return { visited, completed };
+    // quick-check scores: best score wins, tries are not summed (avoids double counting on re-merge)
+    const checks = { ...(a.checks || {}) };
+    Object.keys(b.checks || {}).forEach(id => {
+      const cur = checks[id], inc = b.checks[id];
+      checks[id] = (!cur || (inc.best || 0) > (cur.best || 0) || ((inc.best || 0) === (cur.best || 0) && (inc.tries || 0) > (cur.tries || 0))) ? inc : cur;
+    });
+    return { visited, completed, checks };
   }
 
   // --- Firebase (lazy, dynamic ESM import — no build step needed) ---
@@ -92,8 +101,8 @@
     try {
       const ref = fb.doc(fb.db, "progress", user.uid);
       const snap = await fb.getDoc(ref);
-      const cloud = snap.exists() ? snap.data() : { visited: {}, completed: {} };
-      const merged = mergeStates(state, { visited: cloud.visited || {}, completed: cloud.completed || {} });
+      const cloud = snap.exists() ? snap.data() : { visited: {}, completed: {}, checks: {} };
+      const merged = mergeStates(state, { visited: cloud.visited || {}, completed: cloud.completed || {}, checks: cloud.checks || {} });
       state = merged;
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
       await fb.setDoc(ref, state);
@@ -102,7 +111,7 @@
       unsubDoc = fb.onSnapshot(ref, (s) => {
         if (!s.exists()) return;
         const d = s.data();
-        state = { visited: d.visited || {}, completed: d.completed || {} };
+        state = { visited: d.visited || {}, completed: d.completed || {}, checks: d.checks || {} };
         try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
         listeners.forEach(cb => { try { cb(state); } catch (e) {} });
       });
@@ -126,6 +135,8 @@
     "word-equations": { label: "Reactions & Word Equations", level: "L1-L2" },
     "reactivity-series": { label: "Metals & Reactivity", level: "L2" },
     "materials-resources": { label: "Materials & Earth's Resources", level: "L1-L2" },
+    "atomic-structure": { label: "Atomic Structure & Isotopes", level: "L3" },
+    "balancing-equations": { label: "Balancing Equations", level: "L3" },
     "bonding": { label: "Bonding", level: "L3" },
     "rates-of-reaction": { label: "Rates of Reaction", level: "L3" },
     "energetics": { label: "Energetics", level: "L3" },
@@ -138,7 +149,7 @@
     "atmosphere-climate": { label: "Atmosphere & Climate", level: "L3" },
     "salts": { label: "Acids, Bases & Salts", level: "L3" },
     "stoichiometry": { label: "Stoichiometry", level: "L4" },
-    "equilibria": { label: "Equilibria & Le Chatelier", level: "L4" },
+    "equilibria": { label: "Reversible Reactions & Equilibria", level: "L3-L4" },
     "redox": { label: "Redox & Oxidation Numbers", level: "L4" },
     "enthalpy": { label: "Enthalpy & Hess's Law", level: "L4" },
     "further-organic": { label: "Further Organic", level: "L4" },
@@ -293,8 +304,40 @@
     "cyber-security": { label: "Cyber Security & Ethics", level: "L3" },
   };
 
+  // Subject registry: which folder each topic page lives in (page file = <folder>/<id>.html).
+  const SUBJECTS = [
+    { key: "chemistry", name: "Chemistry", map: "chemistry/chemistry.html", topics: ["acid-base-equilibria", "acids-bases", "aromatic", "atmosphere-climate", "atomic-structure", "balancing-equations", "bonding", "chemical-analysis", "crude-oil", "electrochemistry", "electrolysis", "electron-shells", "energetics", "enthalpy", "equilibria", "equilibrium-constant", "further-organic", "kinetics", "materials-resources", "matter-classify", "mechanisms", "nuclear", "organic-intro", "periodic-table", "periodic-trends", "quantitative-chem", "rates-of-reaction", "reactivity-series", "redox", "salts", "spectroscopy", "states-of-matter", "stoichiometry", "thermodynamics", "transition-metals", "word-equations"] },
+    { key: "physics", name: "Physics", map: "physics/physics.html", topics: ["astrophysics", "capacitors", "circuit-analysis", "dynamic-universe", "dynamics", "elasticity", "electricity", "energy", "fields", "forces-motion", "impulse", "light-waves", "magnetism", "moments", "momentum", "nuclear-particle", "pressure", "quantum", "radioactivity", "rotation", "shm", "simple-machines", "sound", "space", "thermal-energy", "thermal-physics", "waves-radiation", "work-power"] },
+    { key: "biology", name: "Biology", map: "biology/biology.html", topics: ["animal-physiology", "biochemistry", "bioenergetics", "body-systems", "cell-biology-detail", "cell-division-cancer", "cell-transport", "cells", "classification", "control-communication", "digestion", "dna-genetics", "ecology", "evolution-intro", "food-webs", "gene-technology", "genetics", "genomics", "habitats", "homeostasis", "homeostasis-detail", "human-body", "immunology", "infection", "life-cycles", "metabolism", "natural-selection", "organisation", "plant-physiology", "plants", "populations", "reproduction", "respiration-photosynthesis", "speciation"] },
+    { key: "math", name: "Maths", map: "math/math.html", topics: ["algebra-basics", "calculus", "circletheorems", "combinedevents", "complex-proof", "coordinates", "data-graphs", "distributions", "exp-logs", "fractions-percent", "functions-calculus", "geometry-measure", "groupeddata", "mechanics-kinematics", "normal-hypothesis", "number-line", "numerical-methods", "probability", "quadratics", "ratio", "seqineq", "sequences-series", "shapes-angles", "statistics", "transform3d", "trig-advanced", "trigonometry", "vectors"] },
+    { key: "earth-science", name: "Earth Science", map: "earth-science/earth-science.html", topics: ["climate-science", "earths-structure", "geological-time", "plate-tectonics", "plate-tectonics-detail", "rock-cycle", "rock-cycle-detail", "rocks-soil", "weather", "weather-climate", "weather-systems"] },
+    { key: "astronomy", name: "Astronomy", map: "astronomy/astronomy.html", topics: ["day-night", "scale-orbits", "solar-system", "stars", "the-universe"] },
+    { key: "engineering", name: "Engineering", map: "engineering/engineering.html", topics: ["cad-cam", "control-systems", "design-process", "electrical-electronic", "electronic-systems", "engineering-drawing", "engineering-materials", "materials-engineering", "materials-science", "mechanical-engineering", "mechanisms-gears", "microcontrollers", "statics-dynamics", "structures-forces", "systems-control", "thermo-fluids", "thermofluids"] },
+    { key: "coding", name: "Coding", map: "coding/coding.html", topics: ["ai-machine-learning", "algorithms", "algorithms-complexity", "architecture-assembly", "computer-systems", "cyber-security", "data-structures", "databases-sql", "functional-programming", "logic-gates", "networks", "networks-security", "oop", "programming", "recursion-bigo", "theory-of-computation"] },
+  ];
+  const SUBJECT_OF = {};
+  SUBJECTS.forEach(sj => sj.topics.forEach(id => { SUBJECT_OF[id] = sj.key; }));
+
   const Progress = {
     TOPICS,
+    SUBJECTS,
+    subjectOf(id) { return SUBJECT_OF[id] || null; },
+    // href to a topic page. base = path from the current page to public/ ("" from the root, "../" from a subject folder)
+    hrefFor(id, base) { return SUBJECT_OF[id] ? (base || "") + SUBJECT_OF[id] + "/" + id + ".html" : "#"; },
+    // quick-check (end-of-topic questions): keeps the best score and the number of attempts
+    recordCheck(id, score, total) {
+      const cur = (state.checks || {})[id];
+      const next = { best: Math.max(score, cur ? cur.best || 0 : 0), total, last: score, tries: (cur ? cur.tries || 0 : 0) + 1, at: Date.now() };
+      state = { ...state, checks: { ...(state.checks || {}), [id]: next } };
+      save(state);
+      return next;
+    },
+    checkFor(id) { return (state.checks || {})[id] || null; },
+    // most recently opened topics that are not yet completed (for "continue where you left off")
+    recent(n) {
+      return Object.keys(state.visited).filter(id => TOPICS[id] && !state.completed[id])
+        .sort((x, y) => state.visited[y] - state.visited[x]).slice(0, n || 3);
+    },
     get() { return state; },
     isVisited(id) { return !!state.visited[id]; },
     isCompleted(id) { return !!state.completed[id]; },
@@ -312,7 +355,10 @@
       const ids = Object.keys(TOPICS);
       const visitedN = ids.filter(id => state.visited[id]).length;
       const completedN = ids.filter(id => state.completed[id]).length;
-      return { total: ids.length, visited: visitedN, completed: completedN };
+      const checks = state.checks || {};
+      const checkedN = ids.filter(id => checks[id]).length;
+      const perfectN = ids.filter(id => checks[id] && checks[id].best >= checks[id].total).length;
+      return { total: ids.length, visited: visitedN, completed: completedN, checked: checkedN, perfect: perfectN };
     },
     authUser() { return authUser; },
     onAuthChange(cb) {
@@ -334,3 +380,39 @@
   global.Progress = Progress;
   loadFirebase(); // start loading immediately so auth state (if already signed in) resolves fast
 })(window);
+
+// ---- Site-wide keyboard access (lives here because every page already loads this file) ----
+// Many older pages use <div onClick> for chips, tabs and cards. Those work with a mouse or a finger but
+// cannot be reached with the Tab key. This pass makes every such element focusable, announces it as a
+// button, and lets Enter / Space activate it. New markup should use real <button> elements instead.
+(function () {
+  if (window.__lsaKeys) return;
+  window.__lsaKeys = true;
+  var SEL = 'div[style*="cursor: pointer"], span[style*="cursor: pointer"]';
+  function enhance() {
+    var list = document.querySelectorAll(SEL);
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.hasAttribute("tabindex") || el.closest("a, button")) continue;
+      el.setAttribute("tabindex", "0");
+      if (!el.hasAttribute("role")) el.setAttribute("role", "button");
+    }
+  }
+  var queued = false;
+  function queue() { if (queued) return; queued = true; setTimeout(function () { queued = false; enhance(); }, 400); } // at most ~2 passes a second, even on animated pages
+  function start() {
+    var st = document.createElement("style");
+    st.textContent = '[role="button"][tabindex]:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #2a6fb0; outline-offset: 2px; }';
+    document.head.appendChild(st);
+    enhance();
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var el = e.target;
+    if (!el || !el.matches || !el.matches('[role="button"][tabindex]') || el.matches("button, a, input, select, textarea")) return;
+    e.preventDefault();
+    el.click();
+  });
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
