@@ -65,6 +65,44 @@
       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; line-height: 1.6; color: #554c42; text-align: center;">{{ titrationHint }}</div>
     </div>
 
+    <div style="border: 2px solid #2b2620; background: #fff; box-shadow: 6px 6px 0 rgba(43,38,32,0.15); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c;">// FIG. 02 — NAME THE SALT</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6156;">{{ dkSl.status }}</div>
+      </div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; color: #554c42;">The metal comes from the base, metal or carbonate; the second word comes from the acid.</div>
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+          <div style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.3;">{{ dkSl.prompt }}</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #554c42;">{{ dkSl.sub }}</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <sc-for list="{{ dkSl.opts }}" as="dk" hint-placeholder-count="2">
+          <button type="button" onClick="{{ dk.onClick }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; min-height: 44px; padding: 9px 16px; border: 1.5px solid #2b2620; cursor: pointer; background: {{ dk.bg }}; color: #2b2620; border-color: {{ dk.bd }};">{{ dk.label }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ dkSl.answered }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; border-left: 4px solid {{ dkSl.fbCol }}; padding: 8px 14px; background: #faf6ef;">{{ dkSl.fb }}</div>
+        <div><button type="button" onClick="{{ dkSl.next }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; min-height: 44px; padding: 9px 16px; border: 1.5px solid #2b2620; cursor: pointer; background: #e8590c; color: #faf6ef;">NEXT ▶</button></div>
+      </sc-if>
+    </div>
+
+    <div style="border: 2px solid #2b2620; background: #fff; box-shadow: 6px 6px 0 rgba(43,38,32,0.15); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #e8590c;">// FIG. 03 — MAKING COPPER SULFATE CRYSTALS: PUT THE METHOD IN ORDER</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #6b6156;">{{ mk.status }}</div>
+      </div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; color: #554c42;">This is the standard practical for making a pure, dry sample of a soluble salt from an insoluble base. Tap the steps in the order you would do them.</div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <sc-for list="{{ mk.items }}" as="ms" hint-placeholder-count="5">
+          <button type="button" onClick="{{ ms.onClick }}" style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.45; text-align: left; min-height: 44px; padding: 10px 14px; border: 1.5px solid #2b2620; cursor: pointer; background: {{ ms.bg }}; color: #2b2620; display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; flex: none; width: 22px;">{{ ms.num }}</span><span>{{ ms.text }}</span></button>
+        </sc-for>
+      </div>
+      <div role="status" style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; line-height: 1.6; border-left: 4px solid {{ mk.col }}; padding: 8px 14px; background: #faf6ef;">{{ mk.msg }}</div>
+      <div><button type="button" onClick="{{ mk.reset }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; min-height: 44px; padding: 9px 16px; border: 1.5px solid #2b2620; cursor: pointer; background: #faf6ef; color: #2b2620;">SHUFFLE AND START AGAIN ↻</button></div>
+    </div>
+
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c; border-top: 1.5px solid #2b2620; padding-top: 18px;">// L3 — THREE WAYS TO MAKE A SALT</div>
       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; line-height: 1.65;"><strong>Acid + metal</strong> → salt + hydrogen (fizzes). <strong>Acid + base/alkali</strong> → salt + water (neutralisation). <strong>Acid + carbonate</strong> → salt + water + carbon dioxide (fizzes differently — CO₂ turns limewater cloudy, hydrogen pops). Which acid you use decides the salt's second half: hydrochloric acid always makes a chloride, sulfuric acid a sulfate, nitric acid a nitrate.</div>
@@ -73,6 +111,11 @@
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c; border-top: 1.5px solid #2b2620; padding-top: 18px;">// L3 — TITRATION FINDS THE EXACT POINT</div>
       <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; line-height: 1.65;">A titration adds alkali to acid drop by drop while tracking pH, so you can find the exact volume where they've fully neutralised each other — the <strong>equivalence point</strong>. Notice how flat the curve is far from that point, then how sharply it jumps right around it: a single extra drop of alkali can swing the pH by several units near equivalence.</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #e8590c; border-top: 1.5px solid #2b2620; padding-top: 18px;">// L3 — SOLUBLE OR INSOLUBLE DECIDES THE METHOD</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; line-height: 1.65;">To make a <strong>soluble</strong> salt from an insoluble base or carbonate, add the solid in excess, filter off what is left, then crystallise (FIG. 03). If both reactants are solutions, as with an acid and an alkali, there is nothing to filter, so you must find the exact volumes by <strong>titration</strong> first and then repeat without the indicator. An <strong>insoluble</strong> salt is made by mixing two solutions so that it forms as a precipitate, then filtering, washing and drying it. <span style="color: #554c42;">Exam boards: preparing a soluble salt is a required practical with AQA and a core practical with Edexcel and OCR; SQA National 5 covers the same neutralisation reactions and titration.</span></div>
     </div>
 
     <x-import component-from-global-scope="quick-check" from="../lib/quick-check.js" topic="salts" bank="../lib/checks/chemistry.js" hint-size="100%,420px"></x-import>
@@ -100,10 +143,67 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { sel: 0, volume: 0, seen: { 0: true }, touchedVol: false };
+  state = { dkSl: this._deckNew(8), mk: { order: this._deckNew(5).order, next: 0, wrong: null, slips: 0 }, sel: 0, volume: 0, seen: { 0: true }, touchedVol: false };
 
   componentDidMount() {
     if (window.Progress) window.Progress.markVisited("salts");
+  }
+
+  _deckNew(n) { const o = []; for (let i = 0; i < n; i++) o.push(i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; } return { order: o, i: 0, pick: null, right: 0 }; }
+  // generic predict-then-reveal deck: ITEMS = [{ q, sub, opts, a, why, before, after, steps }]
+  _deck(key, ITEMS, need, topic) {
+    const d = this.state[key];
+    const it = ITEMS[d.order[d.i % ITEMS.length]];
+    const answered = d.pick != null;
+    const set = (patch) => this.setState(s => ({ [key]: { ...s[key], ...patch } }));
+    return {
+      prompt: it.q, sub: it.sub || "",
+      swatch: answered ? (it.after || it.before || "#faf6ef") : (it.before || "#faf6ef"),
+      opts: it.opts.map(o => ({
+        label: (answered && o === it.a ? "✓ " : answered && o === d.pick ? "✗ " : "") + o,
+        bg: answered && o === it.a ? "#e4f1e6" : answered && o === d.pick ? "#fbe7dc" : "#faf6ef",
+        bd: answered && o === it.a ? "#2f7d3a" : answered && o === d.pick ? "#a8380a" : "#2b2620",
+        onClick: () => {
+          if (this.state[key].pick != null) return;
+          const right = d.right + (o === it.a ? 1 : 0);
+          if (need && right >= need && window.Progress) window.Progress.markCompleted(topic, { score: right });
+          set({ pick: o, right });
+        },
+      })),
+      answered,
+      fb: (d.pick === it.a ? "✓ Correct. " : "✗ Not quite. ") + it.why,
+      fbCol: d.pick === it.a ? "#2f7d3a" : "#a8380a",
+      steps: answered && it.steps ? it.steps.map((t, k) => ({ n: k + 1, text: t })) : [],
+      next: () => set({ i: d.i + 1, pick: null }),
+      status: d.right + " CORRECT" + (need ? " · " + need + " COMPLETES THE TOPIC" : ""),
+    };
+  }
+  SL = [{"q": "sulfuric acid + copper oxide → ?", "sub": "NAME THE SALT AND THE OTHER PRODUCTS", "opts": ["copper sulfate + water", "copper sulfate + hydrogen", "copper chloride + water", "copper sulfide + water"], "a": "copper sulfate + water", "why": "Acid + base → salt + water. Sulfuric acid gives a sulfate."}, {"q": "hydrochloric acid + magnesium → ?", "sub": "NAME THE SALT AND THE OTHER PRODUCTS", "opts": ["magnesium chloride + water", "magnesium chloride + hydrogen", "magnesium sulfate + hydrogen", "magnesium hydroxide"], "a": "magnesium chloride + hydrogen", "why": "Acid + metal → salt + hydrogen. Hydrochloric acid gives a chloride."}, {"q": "nitric acid + sodium hydroxide → ?", "sub": "NAME THE SALT AND THE OTHER PRODUCTS", "opts": ["sodium nitride + water", "sodium nitrate + hydrogen", "sodium nitrate + water", "sodium chloride + water"], "a": "sodium nitrate + water", "why": "Acid + alkali → salt + water. Nitric acid gives a nitrate."}, {"q": "hydrochloric acid + calcium carbonate → ?", "sub": "NAME THE SALT AND THE OTHER PRODUCTS", "opts": ["calcium chloride + hydrogen", "calcium chloride + water + carbon dioxide", "calcium carbonate + water", "calcium sulfate + water + carbon dioxide"], "a": "calcium chloride + water + carbon dioxide", "why": "Acid + carbonate → salt + water + carbon dioxide."}, {"q": "sulfuric acid + zinc → ?", "sub": "NAME THE SALT AND THE OTHER PRODUCTS", "opts": ["zinc sulfate + water", "zinc sulfide + hydrogen", "zinc sulfate + hydrogen", "zinc chloride + hydrogen"], "a": "zinc sulfate + hydrogen", "why": "Acid + metal → salt + hydrogen."}, {"q": "nitric acid + copper carbonate → ?", "sub": "NAME THE SALT AND THE OTHER PRODUCTS", "opts": ["copper nitrate + water + carbon dioxide", "copper nitrate + hydrogen", "copper carbonate + water", "copper oxide + nitrogen"], "a": "copper nitrate + water + carbon dioxide", "why": "Acid + carbonate → salt + water + carbon dioxide. Nitric acid gives a nitrate."}, {"q": "sulfuric acid + potassium hydroxide → ?", "sub": "NAME THE SALT AND THE OTHER PRODUCTS", "opts": ["potassium sulfate + hydrogen", "potassium sulfate + water", "potassium chloride + water", "potassium oxide + water"], "a": "potassium sulfate + water", "why": "Acid + alkali → salt + water."}, {"q": "hydrochloric acid + zinc oxide → ?", "sub": "NAME THE SALT AND THE OTHER PRODUCTS", "opts": ["zinc chloride + hydrogen", "zinc oxide + chlorine", "zinc chloride + water", "zinc sulfate + water"], "a": "zinc chloride + water", "why": "Acid + base → salt + water. A metal oxide is a base."}];
+  STEPS = ["Warm some dilute sulfuric acid gently in a beaker.", "Add copper oxide powder a little at a time, stirring, until some is left over (it is in excess).", "Filter the mixture to remove the unreacted copper oxide.", "Heat the blue solution in an evaporating basin until about half the water has gone.", "Leave it to cool so crystals form, then pat them dry with filter paper."];
+  WHY = ["Warm acid reacts faster.", "Excess base makes sure all the acid is used up, so none contaminates the salt.", "The leftover copper oxide is insoluble, so the filter paper catches it and the salt solution passes through.", "Evaporating some water makes the solution concentrated enough for crystals to form.", "Slow cooling gives larger, well-shaped crystals."];
+  _mk() {
+    const m = this.state.mk;
+    const set = (patch) => this.setState(s => ({ mk: { ...s.mk, ...patch } }));
+    const done = m.next >= this.STEPS.length;
+    return {
+      items: m.order.map(k => ({
+        text: this.STEPS[k], num: k < m.next ? String(k + 1) : "?",
+        bg: k < m.next ? "#e4f1e6" : m.wrong === k ? "#fbe7dc" : "#faf6ef",
+        onClick: () => {
+          if (k < m.next) return;
+          if (k === m.next) {
+            if (k + 1 >= this.STEPS.length && window.Progress) window.Progress.markCompleted("salts", { method: true });
+            set({ next: k + 1, wrong: null });
+          } else set({ wrong: k, slips: m.slips + 1 });
+        },
+      })),
+      msg: done ? "✓ Method complete" + (m.slips ? " with " + m.slips + " slip" + (m.slips > 1 ? "s" : "") : ", first time") + ". Excess base, filter, evaporate, crystallise: the same four moves make almost any soluble salt."
+        : m.wrong != null ? "✗ Not yet. That step needs something you have not done. What has to happen first?"
+        : m.next === 0 ? "Which step comes first?" : "✓ Step " + m.next + " done. " + this.WHY[m.next - 1] + " What next?",
+      col: done ? "#2f7d3a" : m.wrong != null ? "#a8380a" : "#e8590c",
+      status: Math.min(m.next, this.STEPS.length) + " OF " + this.STEPS.length + " STEPS IN ORDER",
+      reset: () => set({ order: this._deckNew(this.STEPS.length).order, next: 0, wrong: null, slips: 0 }),
+    };
   }
 
   renderVals() {
@@ -120,6 +220,7 @@ class Component extends DCLogic {
     else if (v > 30) titrationHint = "EXCESS ALKALI NOW — PH HAS SWUNG HIGH AND LEVELS OFF.";
 
     return {
+      dkSl: this._deck("dkSl", this.SL, 0, "salts"), mk: this._mk(),
       partnerFormula: cur.formula,
       productFormula: cur.product,
       blurb: cur.blurb,
