@@ -380,3 +380,39 @@
   global.Progress = Progress;
   loadFirebase(); // start loading immediately so auth state (if already signed in) resolves fast
 })(window);
+
+// ---- Site-wide keyboard access (lives here because every page already loads this file) ----
+// Many older pages use <div onClick> for chips, tabs and cards. Those work with a mouse or a finger but
+// cannot be reached with the Tab key. This pass makes every such element focusable, announces it as a
+// button, and lets Enter / Space activate it. New markup should use real <button> elements instead.
+(function () {
+  if (window.__lsaKeys) return;
+  window.__lsaKeys = true;
+  var SEL = 'div[style*="cursor: pointer"], span[style*="cursor: pointer"]';
+  function enhance() {
+    var list = document.querySelectorAll(SEL);
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.hasAttribute("tabindex") || el.closest("a, button")) continue;
+      el.setAttribute("tabindex", "0");
+      if (!el.hasAttribute("role")) el.setAttribute("role", "button");
+    }
+  }
+  var queued = false;
+  function queue() { if (queued) return; queued = true; setTimeout(function () { queued = false; enhance(); }, 400); } // at most ~2 passes a second, even on animated pages
+  function start() {
+    var st = document.createElement("style");
+    st.textContent = '[role="button"][tabindex]:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #2a6fb0; outline-offset: 2px; }';
+    document.head.appendChild(st);
+    enhance();
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var el = e.target;
+    if (!el || !el.matches || !el.matches('[role="button"][tabindex]') || el.matches("button, a, input, select, textarea")) return;
+    e.preventDefault();
+    el.click();
+  });
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
