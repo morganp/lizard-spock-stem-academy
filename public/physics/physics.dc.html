@@ -112,6 +112,8 @@ class Component extends DCLogic {
       { id: "heat2", l: 2, label: "Heating & cooling", href: "thermal-energy.html" },
 
       { id: "motion3", l: 3, label: "Motion & Newton's laws", href: "forces-motion.html" },
+      { id: "stopping3", l: 3, label: "Stopping & terminal velocity", href: "stopping-distances.html" },
+      { id: "mains3", l: 3, label: "Mains & the National Grid", href: "mains-grid.html" },
       { id: "momentum3", l: 3, label: "Momentum & collisions", href: "momentum.html" },
       { id: "energy3", l: 3, label: "Energy & conservation", href: "energy.html" },
       { id: "waves3", l: 3, label: "Waves & EM spectrum", href: "light-waves.html" },
@@ -145,7 +147,7 @@ class Component extends DCLogic {
     const links = [
       ["pushes", "fmbasic"], ["machines", "fmbasic"], ["light1", "waves2"], ["sound1", "waves2"],
       ["magnets1", "emag2"], ["elec1", "elec2"], ["esource", "estore"],
-      ["fmbasic", "motion3"], ["estore", "energy3"], ["waves2", "waves3"], ["elec2", "elec3"],
+      ["fmbasic", "motion3"], ["fmbasic", "stopping3"], ["elec2", "mains3"], ["estore", "energy3"], ["waves2", "waves3"], ["elec2", "elec3"],
       ["emag2", "emag3"], ["space2", "space3"],
       ["stretchy1", "elastic3"], ["machines", "balance2"], ["balance2", "moments3"], ["heat2", "thermal3"],
       ["elastic3", "shm"], ["moments3", "rotation"], ["thermal3", "thermal"], ["particle3", "thermal3"],
@@ -217,6 +219,8 @@ class Component extends DCLogic {
       { key: "sound", level: "L1-L3", title: "Sound", desc: "Dial pitch and volume on a live oscilloscope of vibrating air.", href: "sound.html" },
       { key: "light-waves", level: "L1-L3", title: "Light & Waves", desc: "Aim a light ray, reflect and refract it, and meet the EM spectrum.", href: "light-waves.html" },
       { key: "momentum", level: "L3", title: "Momentum & Collisions", desc: "Crash two carts and watch momentum stay conserved every time.", href: "momentum.html" },
+      { key: "stopping-distances", level: "L3", title: "Stopping Distances & Terminal Velocity", desc: "Thinking plus braking distance at any speed; scrub a skydiver through terminal velocity.", href: "stopping-distances.html" },
+      { key: "mains-grid", level: "L3", title: "Mains Electricity & the National Grid", desc: "See why the grid runs at 400 kV, build a transformer, choose the right fuse.", href: "mains-grid.html" },
       { key: "radioactivity", level: "L3", title: "Radioactivity", desc: "Watch 400 nuclei halve on schedule and plot the decay curve.", href: "radioactivity.html" },
       { key: "pressure", level: "L3", title: "Particle Model & Pressure", desc: "Squeeze and heat a box of gas; see pressure build from tiny collisions.", href: "pressure.html" },
       { key: "space", level: "L2-L3", title: "Space Physics", desc: "Set a satellite orbiting, tour the planets, and trace a star's life.", href: "space.html" },

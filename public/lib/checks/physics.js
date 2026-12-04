@@ -41,6 +41,18 @@ window.LSA_CHECKS = Object.assign(window.LSA_CHECKS || {}, {
     ["What causes the seasons?", ["The tilt of the Earth's axis", "The Earth's distance from the Sun", "The Moon's orbit", "Sunspots"], "The hemisphere tilted towards the Sun gets more direct sunlight and longer days. Distance changes very little."],
     ["What keeps a planet in orbit around the Sun?", ["Gravity", "Magnetism", "Friction", "Air pressure"], "Gravity pulls the planet towards the Sun, continually bending its path into an orbit."],
   ],
+  "stopping-distances": [
+    ["Stopping distance is…", ["Thinking distance + braking distance", "Thinking distance × braking distance", "Braking distance − thinking distance", "Speed × reaction time"], "The car travels the thinking distance before the brakes go on, then the braking distance while it slows."],
+    ["A car's speed doubles. Its braking distance…", ["Becomes four times as long", "Doubles", "Stays the same", "Halves"], "Kinetic energy is ½mv², so double the speed means four times the energy for the brakes to transfer."],
+    ["A skydiver falling at terminal velocity has…", ["Zero resultant force", "No weight", "No air resistance", "A resultant force downwards"], "Air resistance equals weight, so the forces balance and the speed stays constant."],
+    ["Which of these increases THINKING distance?", ["A tired driver", "An icy road", "Worn brakes", "Bald tyres"], "Thinking distance depends on speed and reaction time. Road and brake conditions affect braking distance."],
+  ],
+  "mains-grid": [
+    ["Why does the National Grid transmit electricity at very high voltage?", ["A smaller current means less energy wasted heating the cables", "High voltage travels faster", "It makes the electricity safer", "Homes need 400 000 V"], "For the same power, higher voltage means lower current, and the heating loss is I²R."],
+    ["A transformer has 100 primary turns and 500 secondary turns. With 20 V across the primary, the secondary gives…", ["100 V", "4 V", "20 V", "500 V"], "Vs = Vp × Ns ÷ Np = 20 × 500 ÷ 100. More turns on the secondary: a step-up transformer."],
+    ["A 2300 W kettle runs on 230 V mains. What current does it draw?", ["10 A", "0.1 A", "23 A", "529 000 A"], "I = P ÷ V = 2300 ÷ 230 = 10 A, so it needs a 13 A fuse."],
+    ["What is the job of the earth wire?", ["To carry fault current safely away if the case becomes live", "To carry the current back to the power station", "To make the appliance work faster", "To store spare charge"], "It gives a low-resistance path to the ground, so a large current flows and blows the fuse."],
+  ],
   "momentum": [
     ["What is the momentum of a 2 kg trolley moving at 3 m/s?", ["6 kg m/s", "1.5 kg m/s", "5 kg m/s", "9 kg m/s"], "p = mv = 2 × 3 = 6 kg m/s."],
     ["In a collision with no external forces, total momentum…", ["Stays the same", "Is always lost", "Always doubles", "Turns into energy"], "Momentum is conserved in every collision, whether elastic or inelastic."],
